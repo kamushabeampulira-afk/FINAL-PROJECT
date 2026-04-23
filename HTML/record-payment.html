@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYONDO Hardware — Record Payment</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/record-payment.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" />
+    <label class="sidebar-overlay" for="nav-toggle"></label>
+
+    <!-- SIDEBAR (same, active on Supplier Credit) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-hammer"></i></div>
+        <span class="brand-name">NYONDO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-sec-label">Main Menu</div>
+        <a href="/dashboard" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-grid-2"></i></span
+          >Dashboard</a
+        >
+        <a href="/sales" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-cash-register"></i></span
+          >Sales</a
+        >
+        <a href="/inventory" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-boxes-stacked"></i></span
+          >Inventory</a
+        >
+        <a href="/transport" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-truck"></i></span
+          >Transport</a
+        >
+        <div class="nav-sec-label">Finance</div>
+        <a href="/supplier-credit" class="nav-link-item active"
+          ><span class="nicon"><i class="fa-solid fa-credit-card"></i></span
+          >Supplier Credit</a
+        >
+        <a href="/deposit-scheme" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-piggy-bank"></i></span
+          >Deposit Scheme</a
+        >
+        <a href="/reports" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-chart-bar"></i></span
+          >Reports</a
+        >
+        <div class="nav-sec-label">Management</div>
+        <a href="/customers" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-users"></i></span
+          >Customers</a
+        >
+        <a href="/suppliers" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-truck-field"></i></span
+          >Suppliers</a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">AD</div>
+          <div>
+            <div class="user-name">ADMIN</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <!-- notification dropdown (same) -->
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+            <button class="mark-read" onclick="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-triangle-exclamation"
+                style="color: #ef4444"
+              ></i
+              >Low Stock Alerts
+            </div>
+            <div id="lowStockNotifications" class="notification-list"></div>
+          </div>
+          <div class="notification-section">
+            <div class="section-title">
+              <i class="fa-solid fa-truck-fast" style="color: var(--accent)"></i
+              >Goods in Transit
+            </div>
+            <div id="transitNotifications" class="notification-list"></div>
+          </div>
+          <div class="notification-footer">
+            <a href="/inventory">View all inventory →</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="hamburger"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+        <div>
+          <div class="store-name-t">NYONDO <span>Hardware</span></div>
+          <div class="store-loc">
+            <i class="fa-solid fa-location-dot"></i> Nansana Branch
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="tb-btn"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <button class="tb-btn" id="notificationBell">
+            <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+          </button>
+          <a href="/" class="profile-pill"
+            ><div class="pill-av">AD</div>
+            <span class="pill-name">ADMIN</span></a
+          >
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-heading">
+          <div>
+            <h1>Record Supplier Payment</h1>
+            <p>Record payments against outstanding invoices</p>
+          </div>
+        </div>
+
+        <div class="payment-form-card">
+          <div class="form-card">
+            <form onsubmit="handlePaymentSubmit(event)">
+              <div class="mb-3">
+                <label class="form-label">Select Supplier</label
+                ><select class="form-select" required>
+                  <option value="">-- Choose Supplier --</option>
+                  <option>Tororo Cement</option>
+                  <option>Hima Cement</option>
+                  <option>Steel & Tube Ind.</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Select Invoice</label
+                ><select class="form-select" required>
+                  <option value="">-- Select Invoice --</option>
+                  <option value="INV-045">
+                    INV-2026-045 - 3,500,000 UGX (Due 15 May)
+                  </option>
+                  <option value="INV-042">
+                    INV-2026-042 - 2,200,000 UGX (Due 20 Apr) Overdue
+                  </option>
+                </select>
+              </div>
+
+              <!-- Invoice Summary (demo dynamic) -->
+              <div class="invoice-summary">
+                <div class="d-flex justify-content-between">
+                  <span>Invoice Amount:</span><strong>3,500,000 UGX</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Outstanding Balance:</span
+                  ><strong>3,500,000 UGX</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Due Date:</span><span>15 May 2026</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Payment Amount (UGX)</label
+                ><input
+                  type="number"
+                  class="form-control"
+                  placeholder="0"
+                  required
+                />
+              </div>
+
+              <label class="form-label">Payment Method</label>
+              <div class="payment-method-selector">
+                <div class="payment-method-option selected" data-method="cash">
+                  <i class="fa-solid fa-money-bill"></i> Cash
+                </div>
+                <div class="payment-method-option" data-method="bank">
+                  <i class="fa-solid fa-building-columns"></i> Bank Transfer
+                </div>
+                <div class="payment-method-option" data-method="mobile">
+                  <i class="fa-solid fa-mobile-screen"></i> Mobile Money
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Payment Date</label
+                ><input type="date" class="form-control" value="2026-04-21" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Reference / Notes</label
+                ><input
+                  type="text"
+                  class="form-control"
+                  placeholder="Optional"
+                />
+              </div>
+
+              <button type="submit" class="btn-primary w-100">
+                <i class="fa-solid fa-check-circle"></i> Record Payment
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Payment method selector
+      document.querySelectorAll(".payment-method-option").forEach((opt) =>
+        opt.addEventListener("click", function () {
+          document
+            .querySelectorAll(".payment-method-option")
+            .forEach((o) => o.classList.remove("selected"));
+          this.classList.add("selected");
+        }),
+      );
+      function handlePaymentSubmit(e) {
+        e.preventDefault();
+        alert("✅ Payment recorded successfully!");
+      }
+
+      // Notifications
+      const lowStockItems = [
+        { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
+      ];
+      const transitItems = [
+        {
+          name: "Cement (CEM II N)",
+          quantity: 200,
+          unit: "bags",
+          eta: "12 Apr",
+        },
+      ];
+      function renderNotifications() {
+        const lowDiv = document.getElementById("lowStockNotifications");
+        if (lowDiv)
+          lowDiv.innerHTML = lowStockItems
+            .map(
+              (i) =>
+                `<div class="notification-item unread" onclick="location.href='/inventory'"><div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">Only ${i.quantity} ${i.unit} left</div></div></div>`,
+            )
+            .join("");
+        const transDiv = document.getElementById("transitNotifications");
+        if (transDiv)
+          transDiv.innerHTML = transitItems
+            .map(
+              (i) =>
+                `<div class="notification-item" onclick="location.href='/inventory'"><div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">${i.quantity} ${i.unit} arriving ETA ${i.eta}</div></div></div>`,
+            )
+            .join("");
+        const bell = document.getElementById("notificationBell");
+        if (bell && lowStockItems.length)
+          bell.classList.add("has-notifications");
+      }
+      function toggleNotifications(e) {
+        e.stopPropagation();
+        const d = document.getElementById("notificationDropdown");
+        d.classList.toggle("show");
+        renderNotifications();
+      }
+      function markAllRead() {
+        document
+          .querySelectorAll(".notification-item")
+          .forEach((i) => i.classList.remove("unread"));
+        document
+          .getElementById("notificationBell")
+          ?.classList.remove("has-notifications");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .getElementById("notificationBell")
+          ?.addEventListener("click", toggleNotifications);
+        renderNotifications();
+      });
+      document.addEventListener("click", (e) => {
+        const d = document.getElementById("notificationDropdown");
+        const b = document.getElementById("notificationBell");
+        if (d && b && !d.contains(e.target) && !b.contains(e.target))
+          d.classList.remove("show");
+      });
+      window.markAllRead = markAllRead;
+    </script>
+  </body>
+</html>

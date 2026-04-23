@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYONDO Hardware — Deposit Scheme</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/deposit-scheme.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" />
+    <label class="sidebar-overlay" for="nav-toggle"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-hammer"></i></div>
+        <span class="brand-name">NYONDO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-sec-label">Main Menu</div>
+        <a href="/dashboard" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-grid-2"></i></span>
+          Dashboard
+        </a>
+        <a href="/sales" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-cash-register"></i></span>
+          Sales
+        </a>
+        <a href="/inventory" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-boxes-stacked"></i></span>
+          Inventory
+        </a>
+        <a href="/transport" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-truck"></i></span>
+          Transport
+        </a>
+        <div class="nav-sec-label">Finance</div>
+        <a href="/supplier-credit" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-credit-card"></i></span>
+          Supplier Credit
+        </a>
+        <a href="/deposit-scheme" class="nav-link-item active">
+          <span class="nicon"><i class="fa-solid fa-piggy-bank"></i></span>
+          Deposit Scheme
+        </a>
+        <a href="/reports" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-chart-bar"></i></span>
+          Reports
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">AD</div>
+          <div>
+            <div class="user-name">ADMIN</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <!-- Notification Dropdown -->
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+            <button class="mark-read" onclick="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-triangle-exclamation"
+                style="color: #ef4444"
+              ></i>
+              Low Stock Alerts
+            </div>
+            <div id="lowStockNotifications" class="notification-list">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-truck-fast"
+                style="color: var(--accent)"
+              ></i>
+              Goods in Transit
+            </div>
+            <div id="transitNotifications" class="notification-list">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <div class="notification-footer">
+            <a href="/inventory">View all inventory →</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </label>
+        <div>
+          <div class="store-name-t">NYONDO <span>Hardware</span></div>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="tb-btn"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <a href="#" class="profile-pill">
+            <div class="pill-av">AD</div>
+            <span class="pill-name">ADMIN</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-heading">
+          <h1>
+            <i class="fa-solid fa-piggy-bank"></i> Salary Earner Deposit Scheme
+          </h1>
+          <p>
+            Register members, manage deposits, and track pickups (Cement, Iron
+            Bars, Iron Sheets only)
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="form-card">
+              <h4 class="mb-3">
+                <i class="fa-solid fa-user-plus"></i> Register New Member
+              </h4>
+              <div class="mb-2">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Full Name (as per National ID)"
+                />
+              </div>
+              <div class="mb-2">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="NIN Number"
+                />
+              </div>
+              <div class="mb-2">
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="Phone Number"
+                />
+              </div>
+              <div class="mb-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Address / Location"
+                />
+              </div>
+              <button class="btn-primary w-100">
+                <i class="fa-solid fa-check-circle"></i> Register Member
+              </button>
+            </div>
+
+            <div class="form-card mt-4">
+              <h4 class="mb-3">
+                <i class="fa-solid fa-money-bill-wave"></i> Make Deposit
+              </h4>
+              <div class="mb-2">
+                <select class="form-select">
+                  <option>
+                    Select Member — Mukasa John (Balance: 450,000 UGX)
+                  </option>
+                  <option>
+                    Select Member — Nakato Sarah (Balance: 230,000 UGX)
+                  </option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="Deposit Amount (UGX)"
+                />
+              </div>
+              <button class="btn-primary w-100">
+                <i class="fa-solid fa-receipt"></i> Record Deposit & Print
+                Receipt
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="section-card">
+              <div class="section-head">
+                <h2><i class="fa-solid fa-users"></i> Scheme Members</h2>
+                <span class="badge bg-primary">47 Active Members</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>NIN</th>
+                      <th>Phone</th>
+                      <th>Balance (UGX)</th>
+                      <th>Joined</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mukasa John</td>
+                      <td>CM123456</td>
+                      <td>0772123456</td>
+                      <td class="fw-bold text-success">450,000</td>
+                      <td>Jan 2026</td>
+                    </tr>
+                    <tr>
+                      <td>Nakato Sarah</td>
+                      <td>CM789012</td>
+                      <td>0755987654</td>
+                      <td class="fw-bold text-success">230,000</td>
+                      <td>Feb 2026</td>
+                    </tr>
+                    <tr>
+                      <td>Okello Peter</td>
+                      <td>CM345678</td>
+                      <td>0788765432</td>
+                      <td class="fw-bold text-success">675,000</td>
+                      <td>Mar 2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-head">
+                <h2>
+                  <i class="fa-solid fa-box-open"></i> Pick Goods (Cement / Iron
+                  Bars / Sheets)
+                </h2>
+              </div>
+              <div class="p-3">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <select class="form-select">
+                      <option>Select Member — Mukasa John</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="balance-card">
+                      <small>Current Balance</small>
+                      <h4 class="text-success">450,000 UGX</h4>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <select class="form-select">
+                      <option>Cement (CEM II N) - 28,000 UGX</option>
+                      <option>Cement (CEM III N) - 30,000 UGX</option>
+                      <option>Iron Bar 12mm - 18,500 UGX</option>
+                      <option>Iron Sheet (Color) - 42,000 UGX</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <input
+                      type="number"
+                      class="form-control"
+                      placeholder="Quantity"
+                      value="1"
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <button class="btn-primary w-100">Pick</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-head">
+                <h2>
+                  <i class="fa-solid fa-clock-rotate-left"></i> Recent
+                  Transactions
+                </h2>
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                  <span
+                    ><i class="fa-solid fa-arrow-up text-success"></i>
+                    Deposit</span
+                  >
+                  <span>Mukasa John</span><span>+150,000 UGX</span>
+                  <span class="text-muted">Today</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                  <span
+                    ><i class="fa-solid fa-arrow-down text-warning"></i>
+                    Pickup</span
+                  >
+                  <span>Nakato Sarah</span><span>-84,000 UGX (2×Cement)</span>
+                  <span class="text-muted">Yesterday</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                  <span
+                    ><i class="fa-solid fa-arrow-up text-success"></i>
+                    Deposit</span
+                  >
+                  <span>Okello Peter</span><span>+200,000 UGX</span>
+                  <span class="text-muted">2 days ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="/js/notifications.js" defer></script>
+  </body>
+</html>

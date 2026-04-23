@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYONDO Hardware — Settings</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/settings.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" />
+    <label class="sidebar-overlay" for="nav-toggle"></label>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-hammer"></i></div>
+        <span class="brand-name">NYONDO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-sec-label">Main Menu</div>
+        <a href="/dashboard" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-grid-2"></i></span
+          >Dashboard</a
+        >
+        <a href="/sales" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-cash-register"></i></span
+          >Sales</a
+        >
+        <a href="/inventory" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-boxes-stacked"></i></span
+          >Inventory</a
+        >
+        <a href="/transport" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-truck"></i></span
+          >Transport</a
+        >
+        <div class="nav-sec-label">Finance</div>
+        <a href="/supplier-credit" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-credit-card"></i></span
+          >Supplier Credit</a
+        >
+        <a href="/deposit-scheme" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-piggy-bank"></i></span
+          >Deposit Scheme</a
+        >
+        <a href="/reports" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-chart-bar"></i></span
+          >Reports</a
+        >
+        <div class="nav-sec-label">Management</div>
+        <a href="/customers" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-users"></i></span
+          >Customers</a
+        >
+        <a href="/suppliers" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-truck-field"></i></span
+          >Suppliers</a
+        >
+        <div class="nav-sec-label">Admin</div>
+        <a href="/users" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-user-shield"></i></span
+          >Users</a
+        >
+        <a href="/settings" class="nav-link-item active"
+          ><span class="nicon"><i class="fa-solid fa-gear"></i></span
+          >Settings</a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">AD</div>
+          <div>
+            <div class="user-name">ADMIN</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <!-- Notification Dropdown -->
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+            <button class="mark-read" onclick="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-triangle-exclamation"
+                style="color: #ef4444"
+              ></i
+              >Low Stock Alerts
+            </div>
+            <div id="lowStockNotifications" class="notification-list"></div>
+          </div>
+          <div class="notification-section">
+            <div class="section-title">
+              <i class="fa-solid fa-truck-fast" style="color: var(--accent)"></i
+              >Goods in Transit
+            </div>
+            <div id="transitNotifications" class="notification-list"></div>
+          </div>
+          <div class="notification-footer">
+            <a href="/inventory">View all inventory →</a>
+          </div>
+        </div>
+
+        <label for="nav-toggle" class="hamburger"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+        <div>
+          <div class="store-name-t">NYONDO <span>Hardware</span></div>
+          <div class="store-loc">
+            <i class="fa-solid fa-location-dot"></i> Nansana Branch
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="tb-btn"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <button class="tb-btn" id="notificationBell">
+            <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+          </button>
+          <a href="/" class="profile-pill"
+            ><div class="pill-av">AD</div>
+            <span class="pill-name">ADMIN</span></a
+          >
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-heading">
+          <div>
+            <h1>System Settings</h1>
+            <p>Configure application parameters and preferences</p>
+          </div>
+        </div>
+
+        <!-- Company Information -->
+        <div class="settings-section">
+          <h3><i class="fa-solid fa-building me-2"></i> Company Information</h3>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Company Name</label>
+              <input
+                type="text"
+                class="form-control"
+                value="NYONDO General Hardware LTD"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" value="+256 700 123456" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                value="info@nyondo.com"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Physical Address</label>
+              <input
+                type="text"
+                class="form-control"
+                value="Nansana, Kampala"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tax Identification Number (TIN)</label>
+              <input type="text" class="form-control" value="1002345678" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Defaults -->
+        <div class="settings-section">
+          <h3>
+            <i class="fa-solid fa-calculator me-2"></i> Financial Defaults
+          </h3>
+          <div class="settings-group">
+            <div>
+              <label class="form-label">Tax Rate (%)</label>
+              <input type="number" class="form-control" value="18" step="0.5" />
+            </div>
+            <div>
+              <label class="form-label">Currency</label>
+              <select class="form-select">
+                <option selected>UGX - Ugandan Shilling</option>
+                <option>USD - US Dollar</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Low Stock Threshold</label>
+              <input type="number" class="form-control" value="15" />
+              <small class="text-muted"
+                >Alert when stock falls below this quantity</small
+              >
+            </div>
+            <div>
+              <label class="form-label">Default Payment Terms</label>
+              <select class="form-select">
+                <option>Net 30</option>
+                <option selected>Net 15</option>
+                <option>Cash on Delivery</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Settings -->
+        <div class="settings-section">
+          <h3><i class="fa-solid fa-truck me-2"></i> Delivery Settings</h3>
+          <div class="settings-group">
+            <div>
+              <label class="form-label">Free Delivery Threshold (UGX)</label>
+              <input type="number" class="form-control" value="500000" />
+            </div>
+            <div>
+              <label class="form-label">Base Delivery Fee (UGX)</label>
+              <input type="number" class="form-control" value="30000" />
+            </div>
+            <div>
+              <label class="form-label">Extra Fee per km (UGX)</label>
+              <input type="number" class="form-control" value="1000" />
+            </div>
+            <div>
+              <label class="form-label">Maximum Free Distance (km)</label>
+              <input type="number" class="form-control" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="settings-section">
+          <h3><i class="fa-solid fa-shield me-2"></i> Security</h3>
+          <div class="toggle-switch mb-3">
+            <span class="toggle-label">Two-Factor Authentication (2FA)</span>
+            <input type="checkbox" class="toggle-input" checked />
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Session Timeout (minutes)</label>
+              <input type="number" class="form-control" value="30" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Minimum Password Length</label>
+              <input type="number" class="form-control" value="8" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup & Data -->
+        <div class="settings-section">
+          <h3><i class="fa-solid fa-database me-2"></i> Backup & Data</h3>
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn-outline">
+              <i class="fa-solid fa-download"></i> Export Data
+            </button>
+            <button class="btn-outline">
+              <i class="fa-solid fa-upload"></i> Import Data
+            </button>
+            <button class="btn-outline">
+              <i class="fa-solid fa-clock-rotate-left"></i> Backup Now
+            </button>
+          </div>
+          <p class="text-muted mt-3 mb-0">
+            <i class="fa-regular fa-clock"></i> Last backup: 20 April 2026,
+            23:00
+          </p>
+        </div>
+
+        <button class="btn-primary" onclick="alert('Settings saved (demo)')">
+          <i class="fa-solid fa-save"></i> Save All Settings
+        </button>
+      </main>
+    </div>
+
+    <script>
+      // Notifications (same as other pages)
+      const lowStockItems = [
+        { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
+        { name: "Iron Bar 16mm", quantity: 8, unit: "pieces" },
+      ];
+      const transitItems = [
+        {
+          name: "Cement (CEM II N)",
+          quantity: 200,
+          unit: "bags",
+          eta: "12 Apr",
+        },
+        { name: "Iron Bars 12mm", quantity: 500, unit: "pcs", eta: "14 Apr" },
+      ];
+
+      function renderNotifications() {
+        const lowDiv = document.getElementById("lowStockNotifications");
+        if (lowDiv) {
+          lowDiv.innerHTML = lowStockItems
+            .map(
+              (item) => `
+          <div class="notification-item unread" onclick="location.href='/inventory'">
+            <div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div>
+            <div class="notification-content">
+              <div class="notification-title">${item.name}</div>
+              <div class="notification-desc">Only ${item.quantity} ${item.unit} left</div>
+              <div class="notification-time"><i class="fa-regular fa-clock"></i> Reorder needed</div>
+            </div>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        const transDiv = document.getElementById("transitNotifications");
+        if (transDiv) {
+          transDiv.innerHTML = transitItems
+            .map(
+              (item) => `
+          <div class="notification-item" onclick="location.href='/inventory'">
+            <div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div>
+            <div class="notification-content">
+              <div class="notification-title">${item.name}</div>
+              <div class="notification-desc">${item.quantity} ${item.unit} arriving</div>
+              <div class="notification-time"><i class="fa-regular fa-calendar"></i> ETA: ${item.eta}</div>
+            </div>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        const bell = document.getElementById("notificationBell");
+        if (bell && lowStockItems.length)
+          bell.classList.add("has-notifications");
+      }
+
+      function toggleNotifications(e) {
+        e.stopPropagation();
+        const dropdown = document.getElementById("notificationDropdown");
+        dropdown.classList.toggle("show");
+        renderNotifications();
+      }
+
+      function markAllRead() {
+        document
+          .querySelectorAll(".notification-item")
+          .forEach((i) => i.classList.remove("unread"));
+        document
+          .getElementById("notificationBell")
+          ?.classList.remove("has-notifications");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .getElementById("notificationBell")
+          ?.addEventListener("click", toggleNotifications);
+        renderNotifications();
+      });
+
+      document.addEventListener("click", (e) => {
+        const dropdown = document.getElementById("notificationDropdown");
+        const bell = document.getElementById("notificationBell");
+        if (
+          dropdown &&
+          bell &&
+          !dropdown.contains(e.target) &&
+          !bell.contains(e.target)
+        ) {
+          dropdown.classList.remove("show");
+        }
+      });
+
+      window.markAllRead = markAllRead;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+/* Record Payment page specific styles */
+.payment-form-card {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.invoice-summary {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.payment-method-selector {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+}
+.payment-method-option {
+  flex: 1;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.payment-method-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.payment-method-option i {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}

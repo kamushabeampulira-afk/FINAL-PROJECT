@@ -1,0 +1,145 @@
+/* ===== invoice.css ===== */
+/* Invoice/Receipt page specific styles */
+
+.invoice-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-light);
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px dashed var(--border-light);
+}
+
+.invoice-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.invoice-logo .brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d1117;
+}
+
+.invoice-title {
+  text-align: right;
+}
+
+.invoice-title h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.invoice-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.invoice-details h5 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.invoice-table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+}
+
+.invoice-table th {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 2px solid var(--border-light);
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.invoice-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #f0f2f7;
+}
+
+.invoice-totals {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.invoice-totals table {
+  width: 300px;
+  margin-left: auto;
+}
+
+.invoice-totals td {
+  padding: 6px 0;
+}
+
+/* Print styles */
+@media print {
+  .sidebar,
+  .topbar,
+  .no-print,
+  .print-btn,
+  .btn-primary,
+  .btn-outline {
+    display: none !important;
+  }
+
+  .main-wrap {
+    margin-left: 0 !important;
+  }
+
+  .invoice-container {
+    box-shadow: none;
+    padding: 0;
+    border: none;
+  }
+
+  body {
+    background: white;
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .invoice-container {
+    padding: 20px;
+  }
+  .invoice-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .invoice-title {
+    text-align: left;
+  }
+  .invoice-details {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .invoice-totals table {
+    width: 100%;
+  }
+}

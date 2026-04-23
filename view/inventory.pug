@@ -1,0 +1,469 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &mdash; Inventory
+  // External Libraries
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  // Custom CSS
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/inventory.css')
+input#nav-toggle(type='checkbox')
+label.sidebar-overlay(for='nav-toggle')
+// SIDEBAR
+aside.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      |           Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      |           Sales
+    a.nav-link-item.active(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      |           Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      |           Transport
+    .nav-sec-label Finance
+    a.nav-link-item(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      |           Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      |           Deposit Scheme
+    a.nav-link-item(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      |           Reports
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+// MAIN WRAPPER
+.main-wrap
+  // TOPBAR
+  header.topbar
+    // Notification Dropdown
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          |               Low Stock Alerts
+        #lowStockNotifications.notification-list
+          // Populated by JS
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          |               Goods in Transit
+        #transitNotifications.notification-list
+          // Populated by JS
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    label.hamburger(for='nav-toggle')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+      .store-loc
+        i.fa-solid.fa-location-dot
+        |  Nansana Branch
+    .topbar-right
+      a.tb-btn(href='#')
+        i.fa-solid.fa-magnifying-glass
+      // Bell button with badge dot and yellow icon
+      button#notificationBell.tb-btn
+        i.fa-solid.fa-bell
+        span.badge-dot
+      a.profile-pill(href='#')
+        .pill-av AD
+        span.pill-name ADMIN
+  // PAGE CONTENT
+  main.page-content
+    .page-heading
+      div
+        h1 Inventory Management
+        p Track stock levels and incoming shipments
+      div
+        button#showProductFormBtn.btn-accent
+          i.fa-solid.fa-plus
+          |  Add New Product
+    // Collapsible Add Product Form
+    #productFormContainer.product-form-container
+      .form-card
+        h4.mb-3
+          i.fa-solid.fa-box-open.me-2(style='color: var(--accent)')
+          | Register New Product
+        form#addProductForm(onsubmit='handleProductSubmit(event)')
+          .row.g-3
+            .col-md-6
+              label.form-label Product Name
+              input.form-control(type='text' placeholder='e.g., Cement (CEM II N)' required='')
+            .col-md-6
+              label.form-label Category
+              select.form-select(required='')
+                option(value='') Select Category
+                option Cement
+                option Steel / Iron Bars
+                option Roofing Sheets
+                option Equipment
+                option Fencing
+                option Plumbing
+            .col-md-4
+              label.form-label Unit Price (UGX)
+              input.form-control(type='number' placeholder='0' min='0' step='500' required='')
+            .col-md-4
+              label.form-label Initial Stock Quantity
+              input.form-control(type='number' placeholder='0' min='0' required='')
+            .col-md-4
+              label.form-label Reorder Level
+              input.form-control(type='number' placeholder='Minimum stock alert' min='0')
+            .col-md-6
+              label.form-label SKU (Optional)
+              input.form-control(type='text' placeholder='Auto-generated if blank')
+            .col-md-6
+              label.form-label Supplier (Optional)
+              input.form-control(type='text' placeholder='Main supplier')
+            .col-12
+              label.form-label Description / Notes
+              textarea.form-control(rows='2' placeholder='Additional details...')
+          .d-flex.gap-3.mt-4
+            button.btn-primary(type='submit')
+              i.fa-solid.fa-save
+              |  Save Product
+            button.btn-outline(type='button' onclick='hideProductForm()')
+              i.fa-solid.fa-times
+              |  Cancel
+    // Stock Summary Cards
+    .row.g-3.mb-4
+      .col-md-3
+        .section-card.p-3
+          h6.text-muted Total SKUs
+          h3.fw-bold 47
+      .col-md-3
+        .section-card.p-3
+          h6.text-muted Low Stock Items
+          h3.fw-bold.text-danger 6
+      .col-md-3
+        .section-card.p-3
+          h6.text-muted Out of Stock
+          h3.fw-bold 2
+      .col-md-3
+        .section-card.p-3
+          h6.text-muted Total Value
+          h3.fw-bold 87.6M UGX
+    // Main Inventory Table
+    .row.g-4
+      .col-lg-8
+        .section-card
+          .section-head
+            h2
+              i.fa-solid.fa-warehouse
+              |  Current Stock
+            div
+              input.form-control.form-control-sm(type='text' placeholder='Search products...' style='width: 200px')
+          .table-responsive
+            table.data-table
+              thead
+                tr
+                  th Product
+                  th Category
+                  th Stock
+                  th Unit Price
+                  th Status
+                  th
+              tbody
+                tr
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-cube
+                      |  Cement (CEM II N)
+                  td Cement
+                  td 45 bags
+                  td 28,000
+                  td
+                    span.stock-ok In Stock
+                  td
+                    i.fa-regular.fa-pen-to-square
+                tr(style='background: #fff5f5')
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-cube
+                      |  Cement (CEM III N)
+                  td Cement
+                  td.text-danger.fw-bold 12 bags
+                  td 30,000
+                  td
+                    span.low-stock-badge &#x26A0;&#xFE0F; Low Stock
+                  td
+                    i.fa-regular.fa-pen-to-square
+                tr
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-chart-line
+                      |  Iron Bar 12mm
+                  td Steel
+                  td 80 pieces
+                  td 18,500
+                  td
+                    span.stock-ok In Stock
+                  td
+                tr(style='background: #fff5f5')
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-chart-line
+                      |  Iron Bar 16mm
+                  td Steel
+                  td.text-danger.fw-bold 8 pieces
+                  td 25,000
+                  td
+                    span.low-stock-badge &#x26A0;&#xFE0F; Low Stock
+                  td
+                tr
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-sheet-plastic
+                      |  Iron Sheet
+                      |                           (Color)
+                  td Roofing
+                  td 150 sheets
+                  td 42,000
+                  td
+                    span.stock-ok In Stock
+                  td
+                tr(style='background: #fff5f5')
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-truck
+                      |  Wheelbarrow
+                  td Equipment
+                  td.text-danger.fw-bold 6 units
+                  td 80,000
+                  td
+                    span.low-stock-badge &#x26A0;&#xFE0F; Low Stock
+                  td
+                tr
+                  td
+                    .prod-cell
+                      i.fa-solid.fa-border-all
+                      |  Wire Mesh
+                  td Fencing
+                  td 55 sheets
+                  td 48,000
+                  td
+                    span.stock-ok In Stock
+                  td
+      // Right Column: Transit & Alerts
+      .col-lg-4
+        .section-card.transit-card
+          .section-head
+            h2
+              i.fa-solid.fa-truck-fast
+              |  Goods in Transit
+            button.btn-accent(style='padding: 4px 12px; font-size: 12px' onclick="alert('Add incoming shipment (demo)')")
+              | + Add
+          .p-3
+            .d-flex.justify-content-between.py-2.border-bottom
+              span
+                i.fa-solid.fa-box
+                |  Cement (CEM II N)
+              span 200 bags
+              span.text-muted.small ETA: 12 Apr
+            .d-flex.justify-content-between.py-2.border-bottom
+              span
+                i.fa-solid.fa-chart-line
+                |  Iron Bars 12mm
+              span 500 pcs
+              span.text-muted.small ETA: 14 Apr
+            .d-flex.justify-content-between.py-2
+              span
+                i.fa-solid.fa-sheet-plastic
+                |  Iron Sheets
+                |                     (Blue)
+              span 300 sheets
+              span.text-muted.small ETA: 15 Apr
+        .section-card
+          .section-head
+            h2
+              i.fa-solid.fa-triangle-exclamation(style='color: #dc2626')
+              |                   Reorder Alerts
+          .p-3
+            .alert.alert-warning.py-2.mb-2
+              i.fa-solid.fa-cube
+              |  Cement (CEM III N) - Only 12
+              |                   bags left
+            .alert.alert-warning.py-2.mb-2
+              i.fa-solid.fa-chart-line
+              |  Iron Bar 16mm - Only 8
+              |                   pieces left
+            .alert.alert-warning.py-2
+              i.fa-solid.fa-truck
+              |  Wheelbarrow - Only 6 units
+              |                   left
+// JavaScript
+script.
+  // ----- Product Form Toggle -----
+  const formContainer = document.getElementById("productFormContainer");
+  const showBtn = document.getElementById("showProductFormBtn");
+  function showProductForm() {
+  formContainer.classList.add("show");
+  showBtn.style.display = "none";
+  formContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function hideProductForm() {
+  formContainer.classList.remove("show");
+  showBtn.style.display = "inline-flex";
+  }
+  showBtn.addEventListener("click", showProductForm);
+  function handleProductSubmit(event) {
+  event.preventDefault();
+  alert("✅ Product added successfully! (Demo)");
+  hideProductForm();
+  document.getElementById("addProductForm").reset();
+  }
+  window.showProductForm = showProductForm;
+  window.hideProductForm = hideProductForm;
+  window.handleProductSubmit = handleProductSubmit;
+  // ----- Notifications (inline for this page) -----
+  const lowStockItems = [
+  { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
+  { name: "Iron Bar 16mm", quantity: 8, unit: "pieces" },
+  { name: "Wheelbarrow", quantity: 6, unit: "units" },
+  { name: "Wire Mesh", quantity: 15, unit: "sheets" },
+  ];
+  const transitItems = [
+  {
+  name: "Cement (CEM II N)",
+  quantity: 200,
+  unit: "bags",
+  eta: "12 Apr",
+  },
+  { name: "Iron Bars 12mm", quantity: 500, unit: "pcs", eta: "14 Apr" },
+  {
+  name: "Iron Sheets (Blue)",
+  quantity: 300,
+  unit: "sheets",
+  eta: "15 Apr",
+  },
+  ];
+  function renderNotifications() {
+  const lowStockContainer = document.getElementById(
+  "lowStockNotifications",
+  );
+  const transitContainer = document.getElementById(
+  "transitNotifications",
+  );
+  if (lowStockContainer) {
+  if (lowStockItems.length === 0) {
+  lowStockContainer.innerHTML =
+  '<div class="empty-notice">No low stock alerts</div>';
+  } else {
+  lowStockContainer.innerHTML = lowStockItems
+  .map(
+  (item) => `
+  <div class="notification-item unread" onclick="window.location.href='inventory.html'">
+  <div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div>
+  <div class="notification-content">
+  <div class="notification-title">${item.name}</div>
+  <div class="notification-desc">Only ${item.quantity} ${item.unit} left</div>
+  <div class="notification-time"><i class="fa-regular fa-clock"></i> Reorder needed</div>
+  </div>
+  </div>
+  `,
+  )
+  .join("");
+  }
+  }
+  if (transitContainer) {
+  if (transitItems.length === 0) {
+  transitContainer.innerHTML =
+  '<div class="empty-notice">No shipments in transit</div>';
+  } else {
+  transitContainer.innerHTML = transitItems
+  .map(
+  (item) => `
+  <div class="notification-item" onclick="window.location.href='inventory.html'">
+  <div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div>
+  <div class="notification-content">
+  <div class="notification-title">${item.name}</div>
+  <div class="notification-desc">${item.quantity} ${item.unit} arriving</div>
+  <div class="notification-time"><i class="fa-regular fa-calendar"></i> ETA: ${item.eta}</div>
+  </div>
+  </div>
+  `,
+  )
+  .join("");
+  }
+  }
+  updateBellBadge();
+  }
+  function updateBellBadge() {
+  const bellBtn = document.getElementById("notificationBell");
+  if (bellBtn) {
+  const hasUnread = lowStockItems.length > 0;
+  if (hasUnread) {
+  bellBtn.classList.add("has-notifications");
+  } else {
+  bellBtn.classList.remove("has-notifications");
+  }
+  }
+  }
+  function toggleNotifications(event) {
+  event.stopPropagation();
+  const dropdown = document.getElementById("notificationDropdown");
+  if (dropdown) {
+  dropdown.classList.toggle("show");
+  renderNotifications();
+  }
+  }
+  function markAllRead() {
+  document.querySelectorAll(".notification-item").forEach((item) => {
+  item.classList.remove("unread");
+  });
+  const bellBtn = document.getElementById("notificationBell");
+  if (bellBtn) bellBtn.classList.remove("has-notifications");
+  }
+  // Close dropdown when clicking outside
+  document.addEventListener("click", function (event) {
+  const dropdown = document.getElementById("notificationDropdown");
+  const bell = document.getElementById("notificationBell");
+  if (
+  dropdown &&
+  bell &&
+  !dropdown.contains(event.target) &&
+  !bell.contains(event.target)
+  ) {
+  dropdown.classList.remove("show");
+  }
+  });
+  // Initialize on DOM ready
+  document.addEventListener("DOMContentLoaded", function () {
+  const bellBtn = document.getElementById("notificationBell");
+  if (bellBtn) {
+  bellBtn.addEventListener("click", toggleNotifications);
+  }
+  renderNotifications();
+  });
+  window.markAllRead = markAllRead;

@@ -1,0 +1,297 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &mdash; Reports
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/reports.css')
+input#nav-toggle(type='checkbox')
+label.sidebar-overlay(for='nav-toggle')
+aside.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      |           Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      |           Sales
+    a.nav-link-item(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      |           Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      |           Transport
+    .nav-sec-label Finance
+    a.nav-link-item(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      |           Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      |           Deposit Scheme
+    a.nav-link-item.active(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      |           Reports
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+.main-wrap
+  header.topbar
+    // Notification Dropdown
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          |               Low Stock Alerts
+        #lowStockNotifications.notification-list
+          // Dynamically populated by JS
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          |               Goods in Transit
+        #transitNotifications.notification-list
+          // Dynamically populated by JS
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    label.hamburger(for='nav-toggle')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+    .topbar-right
+      a.tb-btn(href='#')
+        i.fa-solid.fa-magnifying-glass
+      a.profile-pill(href='#')
+        .pill-av AD
+        span.pill-name ADMIN
+  main.page-content
+    .page-heading
+      h1
+        i.fa-solid.fa-chart-simple
+        |  Reports &amp; Analytics
+      p Comprehensive business insights
+    // Date Range Selector
+    .section-card.mb-4
+      .section-head
+        h2
+          i.fa-solid.fa-calendar-range
+          |  Report Period
+        div
+          select.form-select.form-select-sm(style='width: 150px')
+            option Today
+            option This Week
+            option This Month
+            option Custom Range
+    .row.g-4
+      // Sales Report
+      .col-md-6
+        .section-card
+          .section-head
+            h2
+              i.fa-solid.fa-chart-line
+              |  Sales Summary
+            a.btn-accent(href='#' style='padding: 4px 12px; font-size: 12px')
+              i.fa-solid.fa-download
+              |  Export
+          .p-3
+            .row.text-center.mb-3
+              .col-4
+                small.text-muted Today
+                h4.fw-bold 4.28M
+              .col-4
+                small.text-muted This Week
+                h4.fw-bold 18.2M
+              .col-4
+                small.text-muted This Month
+                h4.fw-bold 42.5M
+            .table-responsive
+              table.data-table
+                thead
+                  tr
+                    th Date
+                    th Sales (UGX)
+                    th Transactions
+                    th Avg. Order
+                tbody
+                  tr
+                    td 10 Apr 2026
+                    td 4,285,000
+                    td 32
+                    td 133,906
+                  tr
+                    td 09 Apr 2026
+                    td 3,620,000
+                    td 28
+                    td 129,285
+                  tr
+                    td 08 Apr 2026
+                    td 4,150,000
+                    td 35
+                    td 118,571
+      // Stock Report
+      .col-md-6
+        .section-card
+          .section-head
+            h2
+              i.fa-solid.fa-boxes
+              |  Stock Summary
+          .p-3
+            .row.text-center.mb-3
+              .col-4
+                small.text-muted Total SKUs
+                h4.fw-bold 47
+              .col-4
+                small.text-muted Low Stock
+                h4.fw-bold.text-danger 6
+              .col-4
+                small.text-muted Out of Stock
+                h4.fw-bold 2
+            .table-responsive
+              table.data-table
+                thead
+                  tr
+                    th Category
+                    th Total Value
+                    th Items
+                    th Status
+                tbody
+                  tr
+                    td Cement
+                    td 1,890,000
+                    td 2
+                    td
+                      span.text-warning Low Stock
+                  tr
+                    td Steel/Iron
+                    td 2,450,000
+                    td 4
+                    td
+                      span.text-success Adequate
+                  tr
+                    td Roofing
+                    td 6,300,000
+                    td 3
+                    td
+                      span.text-success Adequate
+      // Scheme Report
+      .col-md-6
+        .section-card
+          .section-head
+            h2
+              i.fa-solid.fa-piggy-bank
+              |  Deposit Scheme Report
+          .p-3
+            .row.text-center.mb-3
+              .col-4
+                small.text-muted Total Members
+                h4.fw-bold 47
+              .col-4
+                small.text-muted Total Deposits
+                h4.fw-bold 6.18M
+              .col-4
+                small.text-muted Active Balance
+                h4.fw-bold 4.25M
+            .table-responsive
+              table.data-table
+                thead
+                  tr
+                    th Top Member
+                    th Balance
+                    th Deposits
+                    th Pickups
+                tbody
+                  tr
+                    td Mukasa John
+                    td 450,000
+                    td 3
+                    td 1
+                  tr
+                    td Okello Peter
+                    td 675,000
+                    td 4
+                    td 0
+                  tr
+                    td Nakato Sarah
+                    td 230,000
+                    td 2
+                    td 1
+      // Credit Report
+      .col-md-6
+        .section-card
+          .section-head
+            h2
+              i.fa-solid.fa-credit-card
+              |  Supplier Credit Report
+          .p-3
+            .row.text-center.mb-3
+              .col-4
+                small.text-muted Total Credit
+                h4.fw-bold 12.5M
+              .col-4
+                small.text-muted Pending
+                h4.fw-bold.text-warning 8.2M
+              .col-4
+                small.text-muted Overdue
+                h4.fw-bold.text-danger 2.0M
+            .table-responsive
+              table.data-table
+                thead
+                  tr
+                    th Supplier
+                    th Amount
+                    th Due Date
+                    th Status
+                tbody
+                  tr
+                    td Tororo Cement
+                    td 3,500,000
+                    td 15 May 2026
+                    td
+                      span.text-warning Pending
+                  tr
+                    td Hima Cement
+                    td 2,200,000
+                    td 20 Apr 2026
+                    td
+                      span.text-danger Overdue
+    // Export Buttons
+    .section-card
+      .section-head
+        h2
+          i.fa-solid.fa-file-export
+          |  Export Reports
+      .p-3.d-flex.gap-3.flex-wrap
+        a.btn-primary(href='#')
+          i.fa-regular.fa-file-pdf
+          |  Export as PDF
+        a.btn-primary(href='#' style='background: #10b981')
+          i.fa-regular.fa-file-excel
+          |  Export as Excel
+        a.btn-primary(href='#' style='background: #6b7280')
+          i.fa-solid.fa-print
+          |  Print Report
+script(src='/js/notifications.js' defer='')

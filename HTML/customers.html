@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYONDO Hardware — Customers</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/customers.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" />
+    <label class="sidebar-overlay" for="nav-toggle"></label>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-hammer"></i></div>
+        <span class="brand-name">NYONDO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-sec-label">Main Menu</div>
+        <a href="/dashboard" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-grid-2"></i></span
+          >Dashboard</a
+        >
+        <a href="/sales" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-cash-register"></i></span
+          >Sales</a
+        >
+        <a href="/inventory" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-boxes-stacked"></i></span
+          >Inventory</a
+        >
+        <a href="/transport" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-truck"></i></span
+          >Transport</a
+        >
+        <div class="nav-sec-label">Finance</div>
+        <a href="/supplier-credit" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-credit-card"></i></span
+          >Supplier Credit</a
+        >
+        <a href="/deposit-scheme" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-piggy-bank"></i></span
+          >Deposit Scheme</a
+        >
+        <a href="/reports" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-chart-bar"></i></span
+          >Reports</a
+        >
+        <div class="nav-sec-label">Management</div>
+        <a href="/customers" class="nav-link-item active"
+          ><span class="nicon"><i class="fa-solid fa-users"></i></span
+          >Customers</a
+        >
+        <a href="/suppliers" class="nav-link-item"
+          ><span class="nicon"><i class="fa-solid fa-truck-field"></i></span
+          >Suppliers</a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">AD</div>
+          <div>
+            <div class="user-name">ADMIN</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <!-- Notification Dropdown -->
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+            <button class="mark-read" onclick="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-triangle-exclamation"
+                style="color: #ef4444"
+              ></i
+              >Low Stock Alerts
+            </div>
+            <div id="lowStockNotifications" class="notification-list"></div>
+          </div>
+          <div class="notification-section">
+            <div class="section-title">
+              <i class="fa-solid fa-truck-fast" style="color: var(--accent)"></i
+              >Goods in Transit
+            </div>
+            <div id="transitNotifications" class="notification-list"></div>
+          </div>
+          <div class="notification-footer">
+            <a href="/inventory">View all inventory →</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="hamburger"
+          ><i class="fa-solid fa-bars"></i
+        ></label>
+        <div>
+          <div class="store-name-t">NYONDO <span>Hardware</span></div>
+          <div class="store-loc">
+            <i class="fa-solid fa-location-dot"></i> Nansana Branch
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="tb-btn"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <button class="tb-btn" id="notificationBell">
+            <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+          </button>
+          <a href="/" class="profile-pill"
+            ><div class="pill-av">AD</div>
+            <span class="pill-name">ADMIN</span></a
+          >
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-heading">
+          <div>
+            <h1>Customer Management</h1>
+            <p>Register and manage customer information</p>
+          </div>
+          <button class="btn-accent" id="showCustomerFormBtn">
+            <i class="fa-solid fa-plus"></i> Add New Customer
+          </button>
+        </div>
+
+        <!-- Collapsible Add Customer Form -->
+        <div class="customer-form-container" id="customerFormContainer">
+          <div class="form-card">
+            <h4 class="mb-3">
+              <i
+                class="fa-solid fa-user-plus me-2"
+                style="color: var(--accent)"
+              ></i
+              >Register New Customer
+            </h4>
+            <form id="addCustomerForm" onsubmit="handleCustomerSubmit(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label
+                  ><input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g., David Ssentongo"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label
+                  ><input
+                    type="tel"
+                    class="form-control"
+                    placeholder="0772123456"
+                    pattern="^(07|\+2567)\d{8}$"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">NIN (Optional)</label
+                  ><input
+                    type="text"
+                    class="form-control"
+                    placeholder="CM123456789AB"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email (Optional)</label
+                  ><input
+                    type="email"
+                    class="form-control"
+                    placeholder="customer@example.com"
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Address</label
+                  ><textarea
+                    class="form-control"
+                    rows="2"
+                    placeholder="Physical address..."
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Customer Type</label
+                  ><select class="form-select">
+                    <option>Walk-in</option>
+                    <option>Contractor</option>
+                    <option>Wholesale</option>
+                    <option>Deposit Scheme</option>
+                  </select>
+                </div>
+              </div>
+              <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn-primary">
+                  <i class="fa-solid fa-save"></i> Save Customer
+                </button>
+                <button
+                  type="button"
+                  class="btn-outline"
+                  onclick="hideCustomerForm()"
+                >
+                  <i class="fa-solid fa-times"></i> Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="customer-stat-card">
+              <h6 class="text-muted">Total Customers</h6>
+              <h3>124</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="customer-stat-card">
+              <h6 class="text-muted">Active This Month</h6>
+              <h3>43</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="customer-stat-card">
+              <h6 class="text-muted">Credit Customers</h6>
+              <h3>18</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="customer-stat-card">
+              <h6 class="text-muted">Deposit Members</h6>
+              <h3>47</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customers Table -->
+        <div class="section-card">
+          <div class="section-head">
+            <h2><i class="fa-solid fa-list"></i> Customer List</h2>
+            <input
+              type="text"
+              class="form-control search-box"
+              placeholder="Search customers..."
+            />
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>NIN</th>
+                  <th>Type</th>
+                  <th>Total Purchases</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>David Ssentongo</td>
+                  <td>0772123456</td>
+                  <td>CM123456</td>
+                  <td>Contractor</td>
+                  <td class="amount">2,450,000</td>
+                  <td>
+                    <i class="fa-regular fa-eye"></i>
+                    <i class="fa-regular fa-pen-to-square ms-2"></i>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Grace Namukasa</td>
+                  <td>0755987654</td>
+                  <td>CM789012</td>
+                  <td>Walk-in</td>
+                  <td class="amount">890,000</td>
+                  <td><i class="fa-regular fa-eye"></i></td>
+                </tr>
+                <tr>
+                  <td>Robert Kizito</td>
+                  <td>0788765432</td>
+                  <td>CM345678</td>
+                  <td>Credit</td>
+                  <td class="amount">3,200,000</td>
+                  <td><i class="fa-regular fa-eye"></i></td>
+                </tr>
+                <tr>
+                  <td>Mukasa John</td>
+                  <td>0701234567</td>
+                  <td>CM901234</td>
+                  <td>Deposit Scheme</td>
+                  <td class="amount">1,875,000</td>
+                  <td><i class="fa-regular fa-eye"></i></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Form toggle
+      const formContainer = document.getElementById("customerFormContainer");
+      const showBtn = document.getElementById("showCustomerFormBtn");
+      function showCustomerForm() {
+        formContainer.classList.add("show");
+        showBtn.style.display = "none";
+      }
+      function hideCustomerForm() {
+        formContainer.classList.remove("show");
+        showBtn.style.display = "inline-flex";
+      }
+      showBtn.addEventListener("click", showCustomerForm);
+      function handleCustomerSubmit(e) {
+        e.preventDefault();
+        alert("✅ Customer added (demo)");
+        hideCustomerForm();
+        e.target.reset();
+      }
+      window.showCustomerForm = showCustomerForm;
+      window.hideCustomerForm = hideCustomerForm;
+      window.handleCustomerSubmit = handleCustomerSubmit;
+
+      // Notifications (inline for demo – same as other pages)
+      const lowStockItems = [
+        { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
+        { name: "Iron Bar 16mm", quantity: 8, unit: "pieces" },
+      ];
+      const transitItems = [
+        {
+          name: "Cement (CEM II N)",
+          quantity: 200,
+          unit: "bags",
+          eta: "12 Apr",
+        },
+      ];
+      function renderNotifications() {
+        const lowDiv = document.getElementById("lowStockNotifications");
+        if (lowDiv)
+          lowDiv.innerHTML = lowStockItems
+            .map(
+              (i) =>
+                `<div class="notification-item unread" onclick="location.href='/inventory'"><div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">Only ${i.quantity} ${i.unit} left</div></div></div>`,
+            )
+            .join("");
+        const transDiv = document.getElementById("transitNotifications");
+        if (transDiv)
+          transDiv.innerHTML = transitItems
+            .map(
+              (i) =>
+                `<div class="notification-item" onclick="location.href='/inventory'"><div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">${i.quantity} ${i.unit} arriving ETA ${i.eta}</div></div></div>`,
+            )
+            .join("");
+        const bell = document.getElementById("notificationBell");
+        if (bell && lowStockItems.length)
+          bell.classList.add("has-notifications");
+      }
+      function toggleNotifications(e) {
+        e.stopPropagation();
+        const d = document.getElementById("notificationDropdown");
+        d.classList.toggle("show");
+        renderNotifications();
+      }
+      function markAllRead() {
+        document
+          .querySelectorAll(".notification-item")
+          .forEach((i) => i.classList.remove("unread"));
+        document
+          .getElementById("notificationBell")
+          ?.classList.remove("has-notifications");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document
+          .getElementById("notificationBell")
+          ?.addEventListener("click", toggleNotifications);
+        renderNotifications();
+      });
+      document.addEventListener("click", (e) => {
+        const d = document.getElementById("notificationDropdown");
+        const b = document.getElementById("notificationBell");
+        if (d && b && !d.contains(e.target) && !b.contains(e.target))
+          d.classList.remove("show");
+      });
+      window.markAllRead = markAllRead;
+    </script>
+  </body>
+</html>

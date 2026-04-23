@@ -1,0 +1,145 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware - Secure Portal
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Space+Grotesk:wght@400..700&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/index.css')
+// HERO
+section.text-center.py-5
+  .container
+    .hero-badge.mb-4
+      i.fa-solid.fa-shield-haltered
+      |  Secure Portal | Established 2010
+    h1.hero-title.mb-3
+      | NYONDO
+      span(style='background: linear-gradient(135deg, #3b82f6, #fff); -webkit-background-clip: text; background-clip: text;') Hardware
+    p.mb-4(style='color: rgba(255, 255, 255, 0.9); font-size: 18px;')
+      | Secure access for authorized personnel only
+    .row.mt-5.g-3.justify-content-center
+      .col-6.col-md-3
+        .stat-card
+          .stat-number 10+
+          div Years of Excellence
+      .col-6.col-md-3
+        .stat-card
+          .stat-number 500+
+          div Trusted Clients
+      .col-6.col-md-3
+        .stat-card
+          .stat-number 24/7
+          div Secure Access
+// ROLES
+section.py-5
+  .container
+    .row.g-4
+      // Admin Card
+      .col-md-4
+        .role-card.card-admin.text-center(onclick="openLoginModal('admin')")
+          .role-icon
+            i.fa-solid.fa-shield-haltered
+          h5.mt-3.fw-bold Administrator
+          p.text-muted.small Full system access &amp; control
+          button.role-btn.mt-3 Secure Login &rarr;
+      // Manager Card
+      .col-md-4
+        .role-card.card-manager.text-center(onclick="openLoginModal('manager')")
+          .role-icon
+            i.fa-solid.fa-chart-line
+          h5.mt-3.fw-bold Manager
+          p.text-muted.small Analytics &amp; team oversight
+          button.role-btn.mt-3 Secure Login &rarr;
+      // Sales Card
+      .col-md-4
+        .role-card.card-sales.text-center(onclick="openLoginModal('sales')")
+          .role-icon
+            i.fa-solid.fa-cart-shopping
+          h5.mt-3.fw-bold Sales
+          p.text-muted.small Inventory &amp; customer orders
+          button.role-btn.mt-3 Secure Login &rarr;
+// Features
+section.py-4
+  .container
+    .row.g-3
+      .col-md-6
+        .feature-card.d-flex.align-items-center
+          .feature-icon
+            i.fa-solid.fa-gem
+          div
+            strong.fs-5 Premium Materials
+            p.text-muted.mb-0 ISO-certified construction quality
+      .col-md-6
+        .feature-card.d-flex.align-items-center
+          .feature-icon
+            i.fa-solid.fa-truck-fast
+          div
+            strong.fs-5 Express Delivery
+            p.text-muted.mb-0 Same-day dispatch available
+// Login Modal
+#loginModal.modal.fade(tabindex='-1' data-bs-backdrop='static')
+  .modal-dialog.modal-dialog-centered
+    .modal-content.modal-modern
+      .modal-header
+        div
+          i.fa-solid.fa-fingerprint.me-2
+          h5#modalTitle.modal-title.d-inline-block Administrator Login
+        button.btn-close.btn-close-white(type='button' data-bs-dismiss='modal')
+      .modal-body.p-4
+        #loginForm
+          // Step 1
+          #step1
+            .mb-3
+              label.form-label.fw-semibold
+                i.fa-solid.fa-envelope
+                |  Email Address
+              input#email.form-control.login-input(type='email' placeholder='Enter registered email')
+            .mb-3
+              label.form-label.fw-semibold
+                i.fa-solid.fa-lock
+                |  Password
+              input#password.form-control.login-input(type='password' placeholder='Enter password')
+            .form-check.mb-3
+              input#rememberMe.form-check-input(type='checkbox')
+              label.form-check-label Remember this device
+            #loginError.alert.alert-danger.alert-custom.d-none
+            button.btn.btn-primary.w-100.py-3.fw-bold(onclick='verifyCredentials()' style='border-radius: 40px;')
+              i.fa-solid.fa-arrow-right-to-bracket
+              |  Verify &amp; Continue
+          // Step 2
+          #step2(style='display: none;')
+            .text-center.mb-3
+              i.fa-solid.fa-shield-haltered(style='font-size: 48px; color: var(--accent);')
+              h6.mt-2 Two-Factor Authentication
+              p.text-muted.small Enter the 6-digit code sent to your email
+            #verificationGroup.verification-group
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 0)')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 1)')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 2)')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 3)')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 4)')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 5)')
+            #verificationError.alert.alert-danger.alert-custom.d-none
+            button.btn.btn-primary.w-100.py-3.fw-bold.mb-2(onclick='verify2FA()' style='border-radius: 40px;')
+              i.fa-solid.fa-check-circle
+              |  Verify Code
+            button.btn.btn-link.w-100(onclick='resendCode()')
+              i.fa-solid.fa-rotate-right
+              |  Resend Code
+// Success Modal
+#successModal.modal.fade(tabindex='-1')
+  .modal-dialog.modal-dialog-centered
+    .modal-content.modal-modern.text-center.p-4
+      i.fa-solid.fa-circle-check(style='font-size: 80px; color: var(--success);')
+      h3.mt-3 Welcome Back!
+      p#successMessage.text-muted Redirecting to dashboard...
+      .spinner-border.text-primary.mt-3(role='status')
+footer.footer.text-center
+  .container
+    p
+      i.fa-solid.fa-shield-haltered
+      |  Secure Enterprise Portal | &copy; 2026 NYONDO Hardware LTD
+script(src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js')
+script.
+

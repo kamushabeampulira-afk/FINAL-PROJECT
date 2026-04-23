@@ -1,0 +1,40 @@
+/* ----- Inventory Page Specific ----- */
+.product-form-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out, margin 0.3s ease;
+  margin-bottom: 0;
+}
+.product-form-container.show {
+  max-height: 700px;
+  margin-bottom: 24px;
+}
+.form-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border-light);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.low-stock-badge {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+.stock-ok {
+  background: #e6f7e6;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.transit-card {
+  background: #fff7e5;
+  border-left: 4px solid var(--accent);
+}

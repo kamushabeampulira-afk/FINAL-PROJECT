@@ -1,0 +1,283 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &ndash; Dashboard
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/dashboard.css')
+// OVERLAY
+#overlay(onclick='closeSidebar()')
+// SIDEBAR
+aside#sidebar.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item.active(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      |           Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      |           Sales
+      span.nbadge 12
+    a.nav-link-item(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      |           Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      |           Transport
+    .nav-sec-label Finance
+    a.nav-link-item(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      |           Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      |           Deposit Scheme
+    .nav-sec-label Analytics
+    a.nav-link-item(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      |           Reports
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+    div(style='margin-top: 12px')
+      a.nav-link-item(href='/' style='display: block; text-decoration: none')
+        div(style='\
+        display: flex;\
+        align-items: center;\
+        gap: 13px;\
+        padding: 8px 10px;\
+        border-radius: 10px;\
+        color: #e53e3e;\
+        ')
+          i.fa-solid.fa-sign-out-alt(style='width: 32px')
+          span Logout
+// MAIN WRAPPER
+.main-wrap
+  // TOPBAR
+  header.topbar
+    // Notification Dropdown
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          |               Low Stock Alerts
+        #lowStockNotifications.notification-list
+          // Dynamically populated by JS
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          |               Goods in Transit
+        #transitNotifications.notification-list
+          // Dynamically populated by JS
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    button.hamburger(onclick='toggleSidebar()')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+      .store-loc
+        i.fa-solid.fa-location-dot.me-1(style='color: var(--accent); font-size: 10px')
+        |             Nansana Branch
+    .topbar-right
+      button.tb-btn
+        i.fa-solid.fa-magnifying-glass
+      button.tb-btn
+        i.fa-solid.fa-bell
+        span.badge-dot
+      a.profile-pill(href='/')
+        .pill-av AD
+        span.pill-name.d-none.d-sm-block ADMIN
+        i.fa-solid.fa-chevron-down.ms-1(style='font-size: 10px; color: #999')
+  // CONTENT
+  main.page-content
+    // Page Header
+    .page-heading.anim.d1
+      div
+        h1 Good Morning, ADMIN &#x1F44B;
+        p Here&apos;s what&apos;s happening at Nansana store today.
+      .date-badge
+        i.fa-regular.fa-calendar
+        span#today-date Friday, 10 April 2026
+    // Quick Actions
+    .quick-actions.anim.d2
+      a.qa-btn.qa-primary(href='/sales')
+        i.fa-solid.fa-plus
+        span New Sale
+      a.qa-btn.qa-outline(href='/inventory')
+        i.fa-solid.fa-box-open
+        span Receive Stock
+      a.qa-btn.qa-outline(href='/supplier-credit')
+        i.fa-solid.fa-file-invoice
+        span New Invoice
+      a.qa-btn.qa-outline(href='#')
+        i.fa-solid.fa-rotate
+        span Sync Data
+    // Metric Cards
+    .row.g-3.mb-4
+      .col-sm-6.col-xl-3.anim.d2
+        .metric-card
+          .card-top
+            div
+              .label Today&apos;s Sales
+              .value
+                sup UGX
+                |  4,285,000
+            .icon-box.icon-sales
+              i.fa-solid.fa-sack-dollar
+          span.delta.delta-up
+            i.fa-solid.fa-arrow-trend-up
+            |  +18.4% vs
+            |                 yesterday
+          .sub 32 transactions completed
+      .col-sm-6.col-xl-3.anim.d3
+        .metric-card
+          .card-top
+            div
+              .label Stock Value
+              .value
+                sup UGX
+                |  87,640,000
+            .icon-box.icon-stock
+              i.fa-solid.fa-warehouse
+          span.delta.delta-down
+            i.fa-solid.fa-arrow-trend-down
+            |  -2.1% this
+            |                 week
+          .sub 1,240 SKUs tracked
+      .col-sm-6.col-xl-3.anim.d4
+        .metric-card
+          .card-top
+            div
+              .label Credit Balance
+              .value
+                sup UGX
+                |  12,500,000
+            .icon-box.icon-credit
+              i.fa-solid.fa-hand-holding-dollar
+          span.delta.delta-up
+            i.fa-solid.fa-arrow-trend-up
+            |  +3 new credits
+          .sub 18 active credit accounts
+      .col-sm-6.col-xl-3.anim.d5
+        .metric-card
+          .card-top
+            div
+              .label Scheme Deposits
+              .value
+                sup UGX
+                |  6,175,000
+            .icon-box.icon-deposit
+              i.fa-solid.fa-piggy-bank
+          span.delta.delta-up
+            i.fa-solid.fa-arrow-trend-up
+            |  +12% this
+            |                 month
+          .sub 47 active members
+    // Recent Sales Table
+    .section-card
+      .section-head
+        h2 Recent Sales
+        a.btn-outline(href='/sales')
+          | View All 
+          i.fa-solid.fa-arrow-right
+      .table-responsive
+        table.data-table
+          thead
+            tr
+              th Product
+              th Customer
+              th Amount
+              th Payment
+              th Status
+          tbody
+            tr
+              td Cement (CEM II N)
+              td David Ssentongo
+              td.amount 140,000
+              td Cash
+              td
+                span.status-pill.sp-paid Paid
+            tr
+              td Iron Bar 12mm
+              td Grace Namukasa
+              td.amount 370,000
+              td Mobile Money
+              td
+                span.status-pill.sp-paid Paid
+            tr
+              td Iron Sheet
+              td Robert Kizito
+              td.amount 420,000
+              td Credit
+              td
+                span.status-pill.sp-pending Pending
+    // Bottom Row: Low Stock & Alerts
+    .row.g-4
+      .col-md-6
+        .mini-card
+          h3
+            i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+            |                 Low Stock Alerts
+          .stock-item
+            span.sname Cement (CEM III N)
+            span.qty-low 12 bags left
+          .stock-item
+            span.sname Iron Bar 16mm
+            span.qty-low 8 pieces left
+          .stock-item
+            span.sname Wheelbarrow
+            span.qty-medium 6 units left
+      .col-md-6
+        .mini-card
+          h3
+            i.fa-solid.fa-bell
+            |  Recent Activity
+          .alert-item
+            .alert-dot.dot-blue
+            div
+              .amsg New deposit from Mukasa John
+              .atime 10 minutes ago
+          .alert-item
+            .alert-dot.dot-orange
+            div
+              .amsg Credit payment due: Hima Cement
+              .atime 2 hours ago
+          .alert-item
+            .alert-dot.dot-red
+            div
+              .amsg Stock received: 200 bags Cement
+              .atime Yesterday
+script.
+  function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+  }
+  function closeSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+  }
+script(src='/js/notifications.js' defer='')

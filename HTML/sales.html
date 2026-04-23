@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYONDO Hardware — Sales</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/sales.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" />
+    <label class="sidebar-overlay" for="nav-toggle"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-hammer"></i></div>
+        <span class="brand-name">NYONDO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-sec-label">Main Menu</div>
+        <a href="/dashboard" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-grid-2"></i></span>
+          Dashboard
+        </a>
+        <a href="/sales" class="nav-link-item active">
+          <span class="nicon"><i class="fa-solid fa-cash-register"></i></span>
+          Sales
+          <span class="nbadge">12</span>
+        </a>
+        <a href="/inventory" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-boxes-stacked"></i></span>
+          Inventory
+        </a>
+        <a href="/transport" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-truck"></i></span>
+          Transport
+        </a>
+        <div class="nav-sec-label">Finance</div>
+        <a href="/supplier-credit" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-credit-card"></i></span>
+          Supplier Credit
+        </a>
+        <a href="/deposit-scheme" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-piggy-bank"></i></span>
+          Deposit Scheme
+        </a>
+        <a href="/reports" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-chart-bar"></i></span>
+          Reports
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">AD</div>
+          <div>
+            <div class="user-name">ADMIN</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <!-- Notification Dropdown -->
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+            <button class="mark-read" onclick="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-triangle-exclamation"
+                style="color: #ef4444"
+              ></i>
+              Low Stock Alerts
+            </div>
+            <div id="lowStockNotifications" class="notification-list">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-truck-fast"
+                style="color: var(--accent)"
+              ></i>
+              Goods in Transit
+            </div>
+            <div id="transitNotifications" class="notification-list">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <div class="notification-footer">
+            <a href="/inventory">View all inventory →</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </label>
+        <div>
+          <div class="store-name-t">NYONDO <span>Hardware</span></div>
+          <div class="store-loc">
+            <i class="fa-solid fa-location-dot"></i> Nansana Branch
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="tb-btn"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <a href="#" class="tb-btn"><i class="fa-solid fa-bell"></i></a>
+          <a href="#" class="profile-pill">
+            <div class="pill-av">AD</div>
+            <span class="pill-name">ADMIN</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-heading fade-up">
+          <div>
+            <h1>Sales Counter</h1>
+            <p>Record new sales and view today's transactions</p>
+          </div>
+          <div class="date-chip">
+            <i class="fa-regular fa-calendar"></i> Friday, 10 April 2026
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="form-card">
+              <h4 class="mb-3">
+                <i
+                  class="fa-solid fa-cart-plus me-2"
+                  style="color: var(--accent)"
+                ></i>
+                New Sale Entry
+              </h4>
+              <div class="mb-3">
+                <label class="form-label">Select Product</label>
+                <select class="form-select">
+                  <option>Cement (CEM II N) - 28,000 UGX</option>
+                  <option>Cement (CEM III N) - 30,000 UGX</option>
+                  <option>Iron Bar 12mm - 18,500 UGX</option>
+                  <option>Iron Sheet (Color) - 42,000 UGX</option>
+                  <option>Wheelbarrow - 80,000 UGX</option>
+                  <option>Wire Mesh - 48,000 UGX</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" value="1" min="1" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Customer Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Walk-in Customer"
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Payment Method</label>
+                <select class="form-select">
+                  <option>Cash</option>
+                  <option>Mobile Money</option>
+                  <option>Credit</option>
+                  <option>Deposit Scheme</option>
+                </select>
+              </div>
+              <div class="mb-3 form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="deliveryCheck"
+                />
+                <label class="form-check-label"
+                  >Apply delivery (within 10km, free if ≥500k UGX)</label
+                >
+              </div>
+              <button class="btn btn-primary w-100">
+                <i class="fa-solid fa-check-circle"></i> Record Sale
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="section-card">
+              <div class="section-head">
+                <h2>
+                  <i
+                    class="fa-solid fa-receipt me-2"
+                    style="color: var(--accent)"
+                  ></i>
+                  Today's Sales
+                </h2>
+                <a href="#" class="btn-outline" style="padding: 6px 14px">
+                  <i class="fa-solid fa-print"></i> Print Report
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Product</th>
+                      <th>Qty</th>
+                      <th>Total</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>09:14 AM</td>
+                      <td>
+                        <div class="prod-cell">
+                          <div
+                            class="prod-icon"
+                            style="background: rgba(59, 130, 246, 0.12)"
+                          >
+                            <i class="fa-solid fa-cube"></i>
+                          </div>
+                          Cement (CEM II N)
+                        </div>
+                      </td>
+                      <td>5</td>
+                      <td class="amount">140,000</td>
+                      <td>Cash</td>
+                      <td><span class="status-pill sp-paid">Paid</span></td>
+                    </tr>
+                    <tr>
+                      <td>08:52 AM</td>
+                      <td>
+                        <div class="prod-cell">
+                          <div
+                            class="prod-icon"
+                            style="background: rgba(14, 165, 233, 0.12)"
+                          >
+                            <i class="fa-solid fa-chart-line"></i>
+                          </div>
+                          Iron Bar 12mm
+                        </div>
+                      </td>
+                      <td>20</td>
+                      <td class="amount">370,000</td>
+                      <td>Mobile Money</td>
+                      <td><span class="status-pill sp-paid">Paid</span></td>
+                    </tr>
+                    <tr>
+                      <td>08:31 AM</td>
+                      <td>
+                        <div class="prod-cell">
+                          <div
+                            class="prod-icon"
+                            style="background: rgba(239, 68, 68, 0.12)"
+                          >
+                            <i class="fa-solid fa-sheet-plastic"></i>
+                          </div>
+                          Iron Sheet
+                        </div>
+                      </td>
+                      <td>10</td>
+                      <td class="amount">420,000</td>
+                      <td>Credit</td>
+                      <td>
+                        <span class="status-pill sp-pending">Pending</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>08:07 AM</td>
+                      <td>
+                        <div class="prod-cell">
+                          <div
+                            class="prod-icon"
+                            style="background: rgba(16, 185, 129, 0.12)"
+                          >
+                            <i class="fa-solid fa-truck"></i>
+                          </div>
+                          Wheelbarrow
+                        </div>
+                      </td>
+                      <td>2</td>
+                      <td class="amount">160,000</td>
+                      <td>Deposit Scheme</td>
+                      <td><span class="status-pill sp-scheme">Scheme</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card mt-4">
+          <div class="section-head">
+            <h2>
+              <i class="fa-solid fa-clock-rotate-left"></i> Recent Transactions
+            </h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Receipt #</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#INV-0342</td>
+                  <td>David Ssentongo</td>
+                  <td>Drill Machine, Cables</td>
+                  <td class="amount">480,000</td>
+                  <td>10 Apr 2026</td>
+                </tr>
+                <tr>
+                  <td>#INV-0341</td>
+                  <td>Grace Namukasa</td>
+                  <td>PVC Pipes (Bundle)</td>
+                  <td class="amount">125,000</td>
+                  <td>10 Apr 2026</td>
+                </tr>
+                <tr>
+                  <td>#INV-0340</td>
+                  <td>Robert Kizito</td>
+                  <td>Wire Cable 2.5mm</td>
+                  <td class="amount">210,000</td>
+                  <td>10 Apr 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="/js/notifications.js" defer></script>
+  </body>
+</html>

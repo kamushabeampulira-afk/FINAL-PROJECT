@@ -1,0 +1,302 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &mdash; Customers
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/customers.css')
+input#nav-toggle(type='checkbox')
+label.sidebar-overlay(for='nav-toggle')
+// SIDEBAR
+aside.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      | Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      | Sales
+    a.nav-link-item(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      | Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      | Transport
+    .nav-sec-label Finance
+    a.nav-link-item(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      | Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      | Deposit Scheme
+    a.nav-link-item(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      | Reports
+    .nav-sec-label Management
+    a.nav-link-item.active(href='/customers')
+      span.nicon
+        i.fa-solid.fa-users
+      | Customers
+    a.nav-link-item(href='/suppliers')
+      span.nicon
+        i.fa-solid.fa-truck-field
+      | Suppliers
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+// MAIN WRAPPER
+.main-wrap
+  header.topbar
+    // Notification Dropdown
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          | Low Stock Alerts
+        #lowStockNotifications.notification-list
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          | Goods in Transit
+        #transitNotifications.notification-list
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    label.hamburger(for='nav-toggle')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+      .store-loc
+        i.fa-solid.fa-location-dot
+        |  Nansana Branch
+    .topbar-right
+      a.tb-btn(href='#')
+        i.fa-solid.fa-magnifying-glass
+      button#notificationBell.tb-btn
+        i.fa-solid.fa-bell
+        span.badge-dot
+      a.profile-pill(href='/')
+        .pill-av AD
+        span.pill-name ADMIN
+  main.page-content
+    .page-heading
+      div
+        h1 Customer Management
+        p Register and manage customer information
+      button#showCustomerFormBtn.btn-accent
+        i.fa-solid.fa-plus
+        |  Add New Customer
+    // Collapsible Add Customer Form
+    #customerFormContainer.customer-form-container
+      .form-card
+        h4.mb-3
+          i.fa-solid.fa-user-plus.me-2(style='color: var(--accent)')
+          | Register New Customer
+        form#addCustomerForm(onsubmit='handleCustomerSubmit(event)')
+          .row.g-3
+            .col-md-6
+              label.form-label Full Name
+              input.form-control(type='text' placeholder='e.g., David Ssentongo' required='')
+            .col-md-6
+              label.form-label Phone Number
+              input.form-control(type='tel' placeholder='0772123456' pattern='^(07|\+2567)\d{8}$' required='')
+            .col-md-6
+              label.form-label NIN (Optional)
+              input.form-control(type='text' placeholder='CM123456789AB')
+            .col-md-6
+              label.form-label Email (Optional)
+              input.form-control(type='email' placeholder='customer@example.com')
+            .col-12
+              label.form-label Address
+              textarea.form-control(rows='2' placeholder='Physical address...')
+            .col-md-6
+              label.form-label Customer Type
+              select.form-select
+                option Walk-in
+                option Contractor
+                option Wholesale
+                option Deposit Scheme
+          .d-flex.gap-3.mt-4
+            button.btn-primary(type='submit')
+              i.fa-solid.fa-save
+              |  Save Customer
+            button.btn-outline(type='button' onclick='hideCustomerForm()')
+              i.fa-solid.fa-times
+              |  Cancel
+    // Stats Cards
+    .row.g-3.mb-4
+      .col-md-3
+        .customer-stat-card
+          h6.text-muted Total Customers
+          h3 124
+      .col-md-3
+        .customer-stat-card
+          h6.text-muted Active This Month
+          h3 43
+      .col-md-3
+        .customer-stat-card
+          h6.text-muted Credit Customers
+          h3 18
+      .col-md-3
+        .customer-stat-card
+          h6.text-muted Deposit Members
+          h3 47
+    // Customers Table
+    .section-card
+      .section-head
+        h2
+          i.fa-solid.fa-list
+          |  Customer List
+        input.form-control.search-box(type='text' placeholder='Search customers...')
+      .table-responsive
+        table.data-table
+          thead
+            tr
+              th Name
+              th Phone
+              th NIN
+              th Type
+              th Total Purchases
+              th Actions
+          tbody
+            tr
+              td David Ssentongo
+              td 0772123456
+              td CM123456
+              td Contractor
+              td.amount 2,450,000
+              td
+                i.fa-regular.fa-eye
+                i.fa-regular.fa-pen-to-square.ms-2
+            tr
+              td Grace Namukasa
+              td 0755987654
+              td CM789012
+              td Walk-in
+              td.amount 890,000
+              td
+                i.fa-regular.fa-eye
+            tr
+              td Robert Kizito
+              td 0788765432
+              td CM345678
+              td Credit
+              td.amount 3,200,000
+              td
+                i.fa-regular.fa-eye
+            tr
+              td Mukasa John
+              td 0701234567
+              td CM901234
+              td Deposit Scheme
+              td.amount 1,875,000
+              td
+                i.fa-regular.fa-eye
+script.
+  // Form toggle
+  const formContainer = document.getElementById("customerFormContainer");
+  const showBtn = document.getElementById("showCustomerFormBtn");
+  function showCustomerForm() {
+  formContainer.classList.add("show");
+  showBtn.style.display = "none";
+  }
+  function hideCustomerForm() {
+  formContainer.classList.remove("show");
+  showBtn.style.display = "inline-flex";
+  }
+  showBtn.addEventListener("click", showCustomerForm);
+  function handleCustomerSubmit(e) {
+  e.preventDefault();
+  alert("✅ Customer added (demo)");
+  hideCustomerForm();
+  e.target.reset();
+  }
+  window.showCustomerForm = showCustomerForm;
+  window.hideCustomerForm = hideCustomerForm;
+  window.handleCustomerSubmit = handleCustomerSubmit;
+  // Notifications (inline for demo – same as other pages)
+  const lowStockItems = [
+  { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
+  { name: "Iron Bar 16mm", quantity: 8, unit: "pieces" },
+  ];
+  const transitItems = [
+  {
+  name: "Cement (CEM II N)",
+  quantity: 200,
+  unit: "bags",
+  eta: "12 Apr",
+  },
+  ];
+  function renderNotifications() {
+  const lowDiv = document.getElementById("lowStockNotifications");
+  if (lowDiv)
+  lowDiv.innerHTML = lowStockItems
+  .map(
+  (i) =>
+  `<div class="notification-item unread" onclick="location.href='/inventory'"><div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">Only ${i.quantity} ${i.unit} left</div></div></div>`,
+  )
+  .join("");
+  const transDiv = document.getElementById("transitNotifications");
+  if (transDiv)
+  transDiv.innerHTML = transitItems
+  .map(
+  (i) =>
+  `<div class="notification-item" onclick="location.href='/inventory'"><div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">${i.quantity} ${i.unit} arriving ETA ${i.eta}</div></div></div>`,
+  )
+  .join("");
+  const bell = document.getElementById("notificationBell");
+  if (bell && lowStockItems.length)
+  bell.classList.add("has-notifications");
+  }
+  function toggleNotifications(e) {
+  e.stopPropagation();
+  const d = document.getElementById("notificationDropdown");
+  d.classList.toggle("show");
+  renderNotifications();
+  }
+  function markAllRead() {
+  document
+  .querySelectorAll(".notification-item")
+  .forEach((i) => i.classList.remove("unread"));
+  document
+  .getElementById("notificationBell")
+  ?.classList.remove("has-notifications");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+  document
+  .getElementById("notificationBell")
+  ?.addEventListener("click", toggleNotifications);
+  renderNotifications();
+  });
+  document.addEventListener("click", (e) => {
+  const d = document.getElementById("notificationDropdown");
+  const b = document.getElementById("notificationBell");
+  if (d && b && !d.contains(e.target) && !b.contains(e.target))
+  d.classList.remove("show");
+  });
+  window.markAllRead = markAllRead;

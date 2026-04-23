@@ -1,0 +1,4 @@
+/* supplier-credit.css – (minimal, mostly using common.css) */
+.credit-form-container {
+  transition: max-height 0.4s ease-out;
+}

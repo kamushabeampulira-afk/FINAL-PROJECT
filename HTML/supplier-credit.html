@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYONDO Hardware — Supplier Credit</title>
+
+    <!-- External Libraries -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS (paths fixed for view/ folder) -->
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/supplier-credit.css" />
+
+    <style>
+      /* Additional inline styles specific to this page (or move to supplier-credit.css) */
+      .credit-form-container {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease-out,
+          margin 0.3s ease;
+        margin-bottom: 0;
+      }
+      .credit-form-container.show {
+        max-height: 600px; /* enough for form content */
+        margin-bottom: 24px;
+      }
+      .form-card {
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid var(--border-light);
+        padding: 22px;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn-icon {
+        margin-right: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="checkbox" id="nav-toggle" />
+    <label class="sidebar-overlay" for="nav-toggle"></label>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-hammer"></i></div>
+        <span class="brand-name">NYONDO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-sec-label">Main Menu</div>
+        <a href="/dashboard" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-grid-2"></i></span>
+          Dashboard
+        </a>
+        <a href="/sales" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-cash-register"></i></span>
+          Sales
+        </a>
+        <a href="/inventory" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-boxes-stacked"></i></span>
+          Inventory
+        </a>
+        <a href="/transport" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-truck"></i></span>
+          Transport
+        </a>
+        <div class="nav-sec-label">Finance</div>
+        <a href="/supplier-credit" class="nav-link-item active">
+          <span class="nicon"><i class="fa-solid fa-credit-card"></i></span>
+          Supplier Credit
+        </a>
+        <a href="/deposit-scheme" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-piggy-bank"></i></span>
+          Deposit Scheme
+        </a>
+        <a href="/reports" class="nav-link-item">
+          <span class="nicon"><i class="fa-solid fa-chart-bar"></i></span>
+          Reports
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">AD</div>
+          <div>
+            <div class="user-name">ADMIN</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrap">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <!-- Notification Dropdown -->
+        <div class="notification-dropdown" id="notificationDropdown">
+          <div class="notification-header">
+            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+            <button class="mark-read" onclick="markAllRead()">
+              Mark all read
+            </button>
+          </div>
+
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-triangle-exclamation"
+                style="color: #ef4444"
+              ></i>
+              Low Stock Alerts
+            </div>
+            <div id="lowStockNotifications" class="notification-list">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <div class="notification-section">
+            <div class="section-title">
+              <i
+                class="fa-solid fa-truck-fast"
+                style="color: var(--accent)"
+              ></i>
+              Goods in Transit
+            </div>
+            <div id="transitNotifications" class="notification-list">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <div class="notification-footer">
+            <a href="/inventory">View all inventory →</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </label>
+        <div>
+          <div class="store-name-t">NYONDO <span>Hardware</span></div>
+          <div class="store-loc">
+            <i class="fa-solid fa-location-dot"></i> Nansana Branch
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="tb-btn"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <a href="#" class="tb-btn"><i class="fa-solid fa-bell"></i></a>
+          <a href="#" class="profile-pill">
+            <div class="pill-av">AD</div>
+            <span class="pill-name">ADMIN</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="page-content">
+        <div class="page-heading">
+          <div>
+            <h1>Supplier Credit Management</h1>
+            <p>Track invoices, payments, and outstanding balances</p>
+          </div>
+          <button class="btn-accent" id="showCreditFormBtn">
+            <i class="fa-solid fa-plus"></i> New Credit Purchase
+          </button>
+        </div>
+
+        <!-- Collapsible Credit Form -->
+        <div class="credit-form-container" id="creditFormContainer">
+          <div class="form-card">
+            <h4 class="mb-3">
+              <i
+                class="fa-solid fa-file-invoice me-2"
+                style="color: var(--accent)"
+              ></i
+              >Record Credit Purchase
+            </h4>
+            <form id="creditPurchaseForm" onsubmit="handleCreditSubmit(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Supplier Name</label>
+                  <select class="form-select" required>
+                    <option value="">Select Supplier</option>
+                    <option>Tororo Cement</option>
+                    <option>Hima Cement</option>
+                    <option>Steel & Tube Industries</option>
+                    <option>Roofing Masters Ltd</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Invoice Number</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g., INV-2026-XXX"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Purchase Date</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    value="2026-04-20"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Due Date</label>
+                  <input type="date" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Total Amount (UGX)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    placeholder="0"
+                    min="0"
+                    step="1000"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Description / Items</label>
+                  <textarea
+                    class="form-control"
+                    rows="2"
+                    placeholder="e.g., 100 bags Cement, 50 Iron Bars..."
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Payment Terms</label>
+                  <select class="form-select">
+                    <option>Net 30</option>
+                    <option>Net 15</option>
+                    <option>Net 7</option>
+                    <option>Due on receipt</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Initial Payment (Optional)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    placeholder="0"
+                    min="0"
+                    step="1000"
+                  />
+                </div>
+              </div>
+              <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn-primary">
+                  <i class="fa-solid fa-save"></i> Save Credit Purchase
+                </button>
+                <button
+                  type="button"
+                  class="btn-outline"
+                  onclick="hideCreditForm()"
+                >
+                  <i class="fa-solid fa-times"></i> Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Outstanding Invoices Table -->
+        <div class="section-card">
+          <div class="section-head">
+            <h2>
+              <i class="fa-solid fa-clock-rotate-left me-2"></i>Outstanding
+              Invoices
+            </h2>
+            <div>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Search invoices..."
+                style="width: 200px"
+              />
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Supplier</th>
+                  <th>Amount</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>INV-2026-045</td>
+                  <td>Tororo Cement</td>
+                  <td class="amount">3,500,000</td>
+                  <td>15 May 2026</td>
+                  <td><span class="status-pill sp-pending">Pending</span></td>
+                  <td>
+                    <button
+                      class="btn-outline btn-sm"
+                      style="padding: 4px 10px"
+                      onclick="alert('Record payment (demo)')"
+                    >
+                      <i class="fa-solid fa-money-bill"></i> Pay
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>INV-2026-042</td>
+                  <td>Hima Cement</td>
+                  <td class="amount">2,200,000</td>
+                  <td>20 Apr 2026</td>
+                  <td><span class="status-pill sp-credit">Overdue</span></td>
+                  <td>
+                    <button
+                      class="btn-outline btn-sm"
+                      style="padding: 4px 10px"
+                      onclick="alert('Record payment (demo)')"
+                    >
+                      <i class="fa-solid fa-money-bill"></i> Pay
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>INV-2026-039</td>
+                  <td>Steel & Tube Ind.</td>
+                  <td class="amount">1,800,000</td>
+                  <td>05 May 2026</td>
+                  <td>
+                    <span class="status-pill sp-scheme">Partially Paid</span>
+                  </td>
+                  <td>
+                    <button
+                      class="btn-outline btn-sm"
+                      style="padding: 4px 10px"
+                      onclick="alert('Record payment (demo)')"
+                    >
+                      <i class="fa-solid fa-money-bill"></i> Pay
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>INV-2026-038</td>
+                  <td>Roofing Masters Ltd</td>
+                  <td class="amount">4,750,000</td>
+                  <td>30 Apr 2026</td>
+                  <td><span class="status-pill sp-pending">Pending</span></td>
+                  <td>
+                    <button
+                      class="btn-outline btn-sm"
+                      style="padding: 4px 10px"
+                      onclick="alert('Record payment (demo)')"
+                    >
+                      <i class="fa-solid fa-money-bill"></i> Pay
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            class="table-footer p-3 border-top d-flex justify-content-between"
+          >
+            <span class="text-muted"
+              >Total Outstanding:
+              <strong class="text-dark">12,250,000 UGX</strong></span
+            >
+            <a href="#" class="btn-outline"
+              ><i class="fa-solid fa-download"></i> Export</a
+            >
+          </div>
+        </div>
+
+        <!-- Recent Payments -->
+        <div class="section-card">
+          <div class="section-head">
+            <h2>
+              <i
+                class="fa-solid fa-circle-check me-2"
+                style="color: #10b981"
+              ></i
+              >Recent Payments
+            </h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Supplier</th>
+                  <th>Invoice #</th>
+                  <th>Amount Paid</th>
+                  <th>Method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>18 Apr 2026</td>
+                  <td>Tororo Cement</td>
+                  <td>INV-2026-041</td>
+                  <td class="amount">1,200,000</td>
+                  <td>Bank Transfer</td>
+                </tr>
+                <tr>
+                  <td>15 Apr 2026</td>
+                  <td>Hima Cement</td>
+                  <td>INV-2026-040</td>
+                  <td class="amount">800,000</td>
+                  <td>Cash</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Toggle credit form visibility
+      const formContainer = document.getElementById("creditFormContainer");
+      const showBtn = document.getElementById("showCreditFormBtn");
+
+      function showCreditForm() {
+        formContainer.classList.add("show");
+        showBtn.style.display = "none"; // hide the button while form is open
+        // Scroll to form smoothly
+        formContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function hideCreditForm() {
+        formContainer.classList.remove("show");
+        showBtn.style.display = "inline-flex"; // or 'block' depending on your CSS
+      }
+
+      // Attach event to the "New Credit Purchase" button
+      showBtn.addEventListener("click", showCreditForm);
+
+      // Handle form submission (demo)
+      function handleCreditSubmit(event) {
+        event.preventDefault();
+        // In a real app, you'd collect form data and send to server
+        alert("✅ Credit purchase recorded successfully! (Demo)");
+        // Optionally hide form and reset
+        hideCreditForm();
+        document.getElementById("creditPurchaseForm").reset();
+      }
+
+      // Expose functions to global scope for inline handlers
+      window.showCreditForm = showCreditForm;
+      window.hideCreditForm = hideCreditForm;
+      window.handleCreditSubmit = handleCreditSubmit;
+    </script>
+    <script src="/js/notifications.js" defer></script>
+  </body>
+</html>

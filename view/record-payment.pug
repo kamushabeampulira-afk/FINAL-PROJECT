@@ -1,0 +1,235 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &mdash; Record Payment
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/record-payment.css')
+input#nav-toggle(type='checkbox')
+label.sidebar-overlay(for='nav-toggle')
+// SIDEBAR (same, active on Supplier Credit)
+aside.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      | Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      | Sales
+    a.nav-link-item(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      | Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      | Transport
+    .nav-sec-label Finance
+    a.nav-link-item.active(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      | Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      | Deposit Scheme
+    a.nav-link-item(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      | Reports
+    .nav-sec-label Management
+    a.nav-link-item(href='/customers')
+      span.nicon
+        i.fa-solid.fa-users
+      | Customers
+    a.nav-link-item(href='/suppliers')
+      span.nicon
+        i.fa-solid.fa-truck-field
+      | Suppliers
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+.main-wrap
+  header.topbar
+    // notification dropdown (same)
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          | Low Stock Alerts
+        #lowStockNotifications.notification-list
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          | Goods in Transit
+        #transitNotifications.notification-list
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    label.hamburger(for='nav-toggle')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+      .store-loc
+        i.fa-solid.fa-location-dot
+        |  Nansana Branch
+    .topbar-right
+      a.tb-btn(href='#')
+        i.fa-solid.fa-magnifying-glass
+      button#notificationBell.tb-btn
+        i.fa-solid.fa-bell
+        span.badge-dot
+      a.profile-pill(href='/')
+        .pill-av AD
+        span.pill-name ADMIN
+  main.page-content
+    .page-heading
+      div
+        h1 Record Supplier Payment
+        p Record payments against outstanding invoices
+    .payment-form-card
+      .form-card
+        form(onsubmit='handlePaymentSubmit(event)')
+          .mb-3
+            label.form-label Select Supplier
+            select.form-select(required='')
+              option(value='') -- Choose Supplier --
+              option Tororo Cement
+              option Hima Cement
+              option Steel &amp; Tube Ind.
+          .mb-3
+            label.form-label Select Invoice
+            select.form-select(required='')
+              option(value='') -- Select Invoice --
+              option(value='INV-045')
+                | INV-2026-045 - 3,500,000 UGX (Due 15 May)
+              option(value='INV-042')
+                | INV-2026-042 - 2,200,000 UGX (Due 20 Apr) Overdue
+          // Invoice Summary (demo dynamic)
+          .invoice-summary
+            .d-flex.justify-content-between
+              span Invoice Amount:
+              strong 3,500,000 UGX
+            .d-flex.justify-content-between
+              span Outstanding Balance:
+              strong 3,500,000 UGX
+            .d-flex.justify-content-between
+              span Due Date:
+              span 15 May 2026
+          .mb-3
+            label.form-label Payment Amount (UGX)
+            input.form-control(type='number' placeholder='0' required='')
+          label.form-label Payment Method
+          .payment-method-selector
+            .payment-method-option.selected(data-method='cash')
+              i.fa-solid.fa-money-bill
+              |  Cash
+            .payment-method-option(data-method='bank')
+              i.fa-solid.fa-building-columns
+              |  Bank Transfer
+            .payment-method-option(data-method='mobile')
+              i.fa-solid.fa-mobile-screen
+              |  Mobile Money
+          .mb-3
+            label.form-label Payment Date
+            input.form-control(type='date' value='2026-04-21')
+          .mb-3
+            label.form-label Reference / Notes
+            input.form-control(type='text' placeholder='Optional')
+          button.btn-primary.w-100(type='submit')
+            i.fa-solid.fa-check-circle
+            |  Record Payment
+script.
+  // Payment method selector
+  document.querySelectorAll(".payment-method-option").forEach((opt) =>
+  opt.addEventListener("click", function () {
+  document
+  .querySelectorAll(".payment-method-option")
+  .forEach((o) => o.classList.remove("selected"));
+  this.classList.add("selected");
+  }),
+  );
+  function handlePaymentSubmit(e) {
+  e.preventDefault();
+  alert("✅ Payment recorded successfully!");
+  }
+  // Notifications
+  const lowStockItems = [
+  { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
+  ];
+  const transitItems = [
+  {
+  name: "Cement (CEM II N)",
+  quantity: 200,
+  unit: "bags",
+  eta: "12 Apr",
+  },
+  ];
+  function renderNotifications() {
+  const lowDiv = document.getElementById("lowStockNotifications");
+  if (lowDiv)
+  lowDiv.innerHTML = lowStockItems
+  .map(
+  (i) =>
+  `<div class="notification-item unread" onclick="location.href='/inventory'"><div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">Only ${i.quantity} ${i.unit} left</div></div></div>`,
+  )
+  .join("");
+  const transDiv = document.getElementById("transitNotifications");
+  if (transDiv)
+  transDiv.innerHTML = transitItems
+  .map(
+  (i) =>
+  `<div class="notification-item" onclick="location.href='/inventory'"><div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">${i.quantity} ${i.unit} arriving ETA ${i.eta}</div></div></div>`,
+  )
+  .join("");
+  const bell = document.getElementById("notificationBell");
+  if (bell && lowStockItems.length)
+  bell.classList.add("has-notifications");
+  }
+  function toggleNotifications(e) {
+  e.stopPropagation();
+  const d = document.getElementById("notificationDropdown");
+  d.classList.toggle("show");
+  renderNotifications();
+  }
+  function markAllRead() {
+  document
+  .querySelectorAll(".notification-item")
+  .forEach((i) => i.classList.remove("unread"));
+  document
+  .getElementById("notificationBell")
+  ?.classList.remove("has-notifications");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+  document
+  .getElementById("notificationBell")
+  ?.addEventListener("click", toggleNotifications);
+  renderNotifications();
+  });
+  document.addEventListener("click", (e) => {
+  const d = document.getElementById("notificationDropdown");
+  const b = document.getElementById("notificationBell");
+  if (d && b && !d.contains(e.target) && !b.contains(e.target))
+  d.classList.remove("show");
+  });
+  window.markAllRead = markAllRead;

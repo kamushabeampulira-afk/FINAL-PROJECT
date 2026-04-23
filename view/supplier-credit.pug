@@ -1,0 +1,310 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &mdash; Supplier Credit
+  // External Libraries
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  // Custom CSS (paths fixed for view/ folder)
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/supplier-credit.css')
+  style.
+    /* Additional inline styles specific to this page (or move to supplier-credit.css) */
+    .credit-form-container {
+    max-height: 0;
+    overflow: hidden;
+    transition:
+    max-height 0.4s ease-out,
+    margin 0.3s ease;
+    margin-bottom: 0;
+    }
+    .credit-form-container.show {
+    max-height: 600px; /* enough for form content */
+    margin-bottom: 24px;
+    }
+    .form-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    }
+    .btn-icon {
+    margin-right: 6px;
+    }
+input#nav-toggle(type='checkbox')
+label.sidebar-overlay(for='nav-toggle')
+// SIDEBAR
+aside.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      |           Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      |           Sales
+    a.nav-link-item(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      |           Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      |           Transport
+    .nav-sec-label Finance
+    a.nav-link-item.active(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      |           Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      |           Deposit Scheme
+    a.nav-link-item(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      |           Reports
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+// MAIN WRAPPER
+.main-wrap
+  // TOPBAR
+  header.topbar
+    // Notification Dropdown
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          |               Low Stock Alerts
+        #lowStockNotifications.notification-list
+          // Dynamically populated by JS
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          |               Goods in Transit
+        #transitNotifications.notification-list
+          // Dynamically populated by JS
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    label.hamburger(for='nav-toggle')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+      .store-loc
+        i.fa-solid.fa-location-dot
+        |  Nansana Branch
+    .topbar-right
+      a.tb-btn(href='#')
+        i.fa-solid.fa-magnifying-glass
+      a.tb-btn(href='#')
+        i.fa-solid.fa-bell
+      a.profile-pill(href='#')
+        .pill-av AD
+        span.pill-name ADMIN
+  // PAGE CONTENT
+  main.page-content
+    .page-heading
+      div
+        h1 Supplier Credit Management
+        p Track invoices, payments, and outstanding balances
+      button#showCreditFormBtn.btn-accent
+        i.fa-solid.fa-plus
+        |  New Credit Purchase
+    // Collapsible Credit Form
+    #creditFormContainer.credit-form-container
+      .form-card
+        h4.mb-3
+          i.fa-solid.fa-file-invoice.me-2(style='color: var(--accent)')
+          | Record Credit Purchase
+        form#creditPurchaseForm(onsubmit='handleCreditSubmit(event)')
+          .row.g-3
+            .col-md-6
+              label.form-label Supplier Name
+              select.form-select(required='')
+                option(value='') Select Supplier
+                option Tororo Cement
+                option Hima Cement
+                option Steel &amp; Tube Industries
+                option Roofing Masters Ltd
+            .col-md-6
+              label.form-label Invoice Number
+              input.form-control(type='text' placeholder='e.g., INV-2026-XXX' required='')
+            .col-md-4
+              label.form-label Purchase Date
+              input.form-control(type='date' value='2026-04-20' required='')
+            .col-md-4
+              label.form-label Due Date
+              input.form-control(type='date' required='')
+            .col-md-4
+              label.form-label Total Amount (UGX)
+              input.form-control(type='number' placeholder='0' min='0' step='1000' required='')
+            .col-12
+              label.form-label Description / Items
+              textarea.form-control(rows='2' placeholder='e.g., 100 bags Cement, 50 Iron Bars...')
+            .col-md-6
+              label.form-label Payment Terms
+              select.form-select
+                option Net 30
+                option Net 15
+                option Net 7
+                option Due on receipt
+            .col-md-6
+              label.form-label Initial Payment (Optional)
+              input.form-control(type='number' placeholder='0' min='0' step='1000')
+          .d-flex.gap-3.mt-4
+            button.btn-primary(type='submit')
+              i.fa-solid.fa-save
+              |  Save Credit Purchase
+            button.btn-outline(type='button' onclick='hideCreditForm()')
+              i.fa-solid.fa-times
+              |  Cancel
+    // Outstanding Invoices Table
+    .section-card
+      .section-head
+        h2
+          i.fa-solid.fa-clock-rotate-left.me-2
+          | Outstanding
+          |               Invoices
+        div
+          input.form-control.form-control-sm(type='text' placeholder='Search invoices...' style='width: 200px')
+      .table-responsive
+        table.data-table
+          thead
+            tr
+              th Invoice #
+              th Supplier
+              th Amount
+              th Due Date
+              th Status
+              th Actions
+          tbody
+            tr
+              td INV-2026-045
+              td Tororo Cement
+              td.amount 3,500,000
+              td 15 May 2026
+              td
+                span.status-pill.sp-pending Pending
+              td
+                button.btn-outline.btn-sm(style='padding: 4px 10px' onclick="alert('Record payment (demo)')")
+                  i.fa-solid.fa-money-bill
+                  |  Pay
+            tr
+              td INV-2026-042
+              td Hima Cement
+              td.amount 2,200,000
+              td 20 Apr 2026
+              td
+                span.status-pill.sp-credit Overdue
+              td
+                button.btn-outline.btn-sm(style='padding: 4px 10px' onclick="alert('Record payment (demo)')")
+                  i.fa-solid.fa-money-bill
+                  |  Pay
+            tr
+              td INV-2026-039
+              td Steel &amp; Tube Ind.
+              td.amount 1,800,000
+              td 05 May 2026
+              td
+                span.status-pill.sp-scheme Partially Paid
+              td
+                button.btn-outline.btn-sm(style='padding: 4px 10px' onclick="alert('Record payment (demo)')")
+                  i.fa-solid.fa-money-bill
+                  |  Pay
+            tr
+              td INV-2026-038
+              td Roofing Masters Ltd
+              td.amount 4,750,000
+              td 30 Apr 2026
+              td
+                span.status-pill.sp-pending Pending
+              td
+                button.btn-outline.btn-sm(style='padding: 4px 10px' onclick="alert('Record payment (demo)')")
+                  i.fa-solid.fa-money-bill
+                  |  Pay
+      .table-footer.p-3.border-top.d-flex.justify-content-between
+        span.text-muted
+          | Total Outstanding:
+          strong.text-dark 12,250,000 UGX
+        a.btn-outline(href='#')
+          i.fa-solid.fa-download
+          |  Export
+    // Recent Payments
+    .section-card
+      .section-head
+        h2
+          i.fa-solid.fa-circle-check.me-2(style='color: #10b981')
+          | Recent Payments
+      .table-responsive
+        table.data-table
+          thead
+            tr
+              th Date
+              th Supplier
+              th Invoice #
+              th Amount Paid
+              th Method
+          tbody
+            tr
+              td 18 Apr 2026
+              td Tororo Cement
+              td INV-2026-041
+              td.amount 1,200,000
+              td Bank Transfer
+            tr
+              td 15 Apr 2026
+              td Hima Cement
+              td INV-2026-040
+              td.amount 800,000
+              td Cash
+script.
+  // Toggle credit form visibility
+  const formContainer = document.getElementById("creditFormContainer");
+  const showBtn = document.getElementById("showCreditFormBtn");
+  function showCreditForm() {
+  formContainer.classList.add("show");
+  showBtn.style.display = "none"; // hide the button while form is open
+  // Scroll to form smoothly
+  formContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function hideCreditForm() {
+  formContainer.classList.remove("show");
+  showBtn.style.display = "inline-flex"; // or 'block' depending on your CSS
+  }
+  // Attach event to the "New Credit Purchase" button
+  showBtn.addEventListener("click", showCreditForm);
+  // Handle form submission (demo)
+  function handleCreditSubmit(event) {
+  event.preventDefault();
+  // In a real app, you'd collect form data and send to server
+  alert("✅ Credit purchase recorded successfully! (Demo)");
+  // Optionally hide form and reset
+  hideCreditForm();
+  document.getElementById("creditPurchaseForm").reset();
+  }
+  // Expose functions to global scope for inline handlers
+  window.showCreditForm = showCreditForm;
+  window.hideCreditForm = hideCreditForm;
+  window.handleCreditSubmit = handleCreditSubmit;
+script(src='/js/notifications.js' defer='')

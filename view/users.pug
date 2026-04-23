@@ -1,0 +1,290 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title NYONDO Hardware &mdash; User Management
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/main.css')
+  link(rel='stylesheet' href='/css/users.css')
+input#nav-toggle(type='checkbox')
+label.sidebar-overlay(for='nav-toggle')
+aside.sidebar
+  .sidebar-brand
+    .brand-logo
+      i.fa-solid.fa-hammer
+    span.brand-name NYONDO
+  nav.sidebar-nav
+    .nav-sec-label Main Menu
+    a.nav-link-item(href='/dashboard')
+      span.nicon
+        i.fa-solid.fa-grid-2
+      | Dashboard
+    a.nav-link-item(href='/sales')
+      span.nicon
+        i.fa-solid.fa-cash-register
+      | Sales
+    a.nav-link-item(href='/inventory')
+      span.nicon
+        i.fa-solid.fa-boxes-stacked
+      | Inventory
+    a.nav-link-item(href='/transport')
+      span.nicon
+        i.fa-solid.fa-truck
+      | Transport
+    .nav-sec-label Finance
+    a.nav-link-item(href='/supplier-credit')
+      span.nicon
+        i.fa-solid.fa-credit-card
+      | Supplier Credit
+    a.nav-link-item(href='/deposit-scheme')
+      span.nicon
+        i.fa-solid.fa-piggy-bank
+      | Deposit Scheme
+    a.nav-link-item(href='/reports')
+      span.nicon
+        i.fa-solid.fa-chart-bar
+      | Reports
+    .nav-sec-label Management
+    a.nav-link-item(href='/customers')
+      span.nicon
+        i.fa-solid.fa-users
+      | Customers
+    a.nav-link-item(href='/suppliers')
+      span.nicon
+        i.fa-solid.fa-truck-field
+      | Suppliers
+    .nav-sec-label Admin
+    a.nav-link-item.active(href='/users')
+      span.nicon
+        i.fa-solid.fa-user-shield
+      | Users
+    a.nav-link-item(href='/settings')
+      span.nicon
+        i.fa-solid.fa-gear
+      | Settings
+  .sidebar-footer
+    .user-chip
+      .user-av AD
+      div
+        .user-name ADMIN
+        .user-role Administrator
+.main-wrap
+  header.topbar
+    #notificationDropdown.notification-dropdown
+      .notification-header
+        h3
+          i.fa-regular.fa-bell
+          |  Notifications
+        button.mark-read(onclick='markAllRead()')
+          | Mark all read
+      .notification-section
+        .section-title
+          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
+          | Low Stock Alerts
+        #lowStockNotifications.notification-list
+      .notification-section
+        .section-title
+          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
+          | Goods in Transit
+        #transitNotifications.notification-list
+      .notification-footer
+        a(href='/inventory') View all inventory &rarr;
+    label.hamburger(for='nav-toggle')
+      i.fa-solid.fa-bars
+    div
+      .store-name-t
+        | NYONDO 
+        span Hardware
+      .store-loc
+        i.fa-solid.fa-location-dot
+        |  Nansana Branch
+    .topbar-right
+      a.tb-btn(href='#')
+        i.fa-solid.fa-magnifying-glass
+      button#notificationBell.tb-btn
+        i.fa-solid.fa-bell
+        span.badge-dot
+      a.profile-pill(href='/')
+        .pill-av AD
+        span.pill-name ADMIN
+  main.page-content
+    .page-heading
+      div
+        h1 User Management
+        p Manage system users and access roles
+      button#showUserFormBtn.btn-accent
+        i.fa-solid.fa-plus
+        |  Add New User
+    #userFormContainer.user-form-container
+      .form-card
+        h4.mb-3
+          i.fa-solid.fa-user-plus.me-2(style='color: var(--accent)')
+          | Create New User
+        form(onsubmit='handleUserSubmit(event)')
+          .row.g-3
+            .col-md-6
+              label.form-label Full Name
+              input.form-control(type='text' required='')
+            .col-md-6
+              label.form-label Email
+              input.form-control(type='email' required='')
+            .col-md-6
+              label.form-label Password
+              input.form-control(type='password' required='')
+            .col-md-6
+              label.form-label Role
+              select.form-select
+                option Administrator
+                option Manager
+                option Sales Attendant
+            .col-12
+              label.form-label Permissions
+              .d-flex.gap-4
+                label
+                  input(type='checkbox')
+                  |  Stock Management
+                label
+                  input(type='checkbox')
+                  |  Sales Entry
+                label
+                  input(type='checkbox')
+                  |  Credit Management
+                label
+                  input(type='checkbox')
+                  |  Reports
+          .d-flex.gap-3.mt-4
+            button.btn-primary(type='submit')
+              i.fa-solid.fa-save
+              |  Create User
+            button.btn-outline(type='button' onclick='hideUserForm()')
+              | Cancel
+    .section-card
+      .section-head
+        h2
+          i.fa-solid.fa-list
+          |  System Users
+        input.form-control(type='text' placeholder='Search users...' style='width: 250px')
+      .table-responsive
+        table.data-table
+          thead
+            tr
+              th Name
+              th Email
+              th Role
+              th Status
+              th Last Login
+              th Actions
+          tbody
+            tr
+              td Admin User
+              td admin@nyondo.com
+              td
+                span.role-badge.role-admin Administrator
+              td
+                span.status-active
+                  i.fa-solid.fa-circle
+                  |  Active
+              td Today, 09:15
+              td
+                i.fa-regular.fa-pen-to-square
+                i.fa-regular.fa-trash-can.ms-2
+            tr
+              td Jane Manager
+              td jane@nyondo.com
+              td
+                span.role-badge.role-manager Manager
+              td
+                span.status-active
+                  i.fa-solid.fa-circle
+                  |  Active
+              td Yesterday, 16:30
+              td
+                i.fa-regular.fa-pen-to-square
+            tr
+              td Bob Sales
+              td bob@nyondo.com
+              td
+                span.role-badge.role-sales Sales
+              td
+                span.status-inactive
+                  i.fa-regular.fa-circle
+                  |  Inactive
+              td 05 Apr 2026
+              td
+                i.fa-regular.fa-pen-to-square
+script.
+  const fc = document.getElementById("userFormContainer"),
+  sb = document.getElementById("showUserFormBtn");
+  function showUserForm() {
+  fc.classList.add("show");
+  sb.style.display = "none";
+  }
+  function hideUserForm() {
+  fc.classList.remove("show");
+  sb.style.display = "inline-flex";
+  }
+  sb.addEventListener("click", showUserForm);
+  function handleUserSubmit(e) {
+  e.preventDefault();
+  alert("✅ User created (demo)");
+  hideUserForm();
+  e.target.reset();
+  }
+  window.showUserForm = showUserForm;
+  window.hideUserForm = hideUserForm;
+  window.handleUserSubmit = handleUserSubmit;
+  // Notifications (same)
+  const low = [{ name: "Cement (CEM III N)", quantity: 12, unit: "bags" }],
+  transit = [
+  {
+  name: "Cement (CEM II N)",
+  quantity: 200,
+  unit: "bags",
+  eta: "12 Apr",
+  },
+  ];
+  function renderNotifications() {
+  document.getElementById("lowStockNotifications").innerHTML = low
+  .map(
+  (i) =>
+  `<div class="notification-item unread" onclick="location.href='/inventory'"><div class="notification-icon icon-low"><i class="fa-solid fa-cubes"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">Only ${i.quantity} ${i.unit} left</div></div></div>`,
+  )
+  .join("");
+  document.getElementById("transitNotifications").innerHTML = transit
+  .map(
+  (i) =>
+  `<div class="notification-item" onclick="location.href='/inventory'"><div class="notification-icon icon-transit"><i class="fa-solid fa-truck"></i></div><div class="notification-content"><div class="notification-title">${i.name}</div><div class="notification-desc">${i.quantity} ${i.unit} arriving ETA ${i.eta}</div></div></div>`,
+  )
+  .join("");
+  const bell = document.getElementById("notificationBell");
+  if (bell && low.length) bell.classList.add("has-notifications");
+  }
+  function toggleNotifications(e) {
+  e.stopPropagation();
+  const d = document.getElementById("notificationDropdown");
+  d.classList.toggle("show");
+  renderNotifications();
+  }
+  function markAllRead() {
+  document
+  .querySelectorAll(".notification-item")
+  .forEach((i) => i.classList.remove("unread"));
+  document
+  .getElementById("notificationBell")
+  ?.classList.remove("has-notifications");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+  document
+  .getElementById("notificationBell")
+  ?.addEventListener("click", toggleNotifications);
+  renderNotifications();
+  });
+  document.addEventListener("click", (e) => {
+  const d = document.getElementById("notificationDropdown"),
+  b = document.getElementById("notificationBell");
+  if (d && b && !d.contains(e.target) && !b.contains(e.target))
+  d.classList.remove("show");
+  });
+  window.markAllRead = markAllRead;

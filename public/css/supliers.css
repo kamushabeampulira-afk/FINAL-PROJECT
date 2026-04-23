@@ -1,0 +1,22 @@
+/* Suppliers page specific styles */
+.supplier-form-container {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.4s ease-out,
+    margin 0.3s ease;
+  margin-bottom: 0;
+}
+.supplier-form-container.show {
+  max-height: 600px;
+  margin-bottom: 24px;
+}
+.balance-badge {
+  font-weight: 700;
+}
+.balance-positive {
+  color: #10b981;
+}
+.balance-negative {
+  color: #ef4444;
+}
