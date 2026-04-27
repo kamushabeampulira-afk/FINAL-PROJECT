@@ -138,7 +138,7 @@ aside.sidebar
               span 15 May 2026
           .mb-3
             label.form-label Payment Amount (UGX)
-            input.form-control(type='number' placeholder='0' required='')
+            input.form-control(type='number' placeholder='0' required='' name='paymentamount')
           label.form-label Payment Method
           .payment-method-selector
             .payment-method-option.selected(data-method='cash')
@@ -152,10 +152,10 @@ aside.sidebar
               |  Mobile Money
           .mb-3
             label.form-label Payment Date
-            input.form-control(type='date' value='2026-04-21')
+            input.form-control(type='date' value='2026-04-21' name='paymentdate')
           .mb-3
             label.form-label Reference / Notes
-            input.form-control(type='text' placeholder='Optional')
+            input.form-control(type='text' placeholder='Optional' name='notes')
           button.btn-primary.w-100(type='submit')
             i.fa-solid.fa-check-circle
             |  Record Payment

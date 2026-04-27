@@ -103,13 +103,13 @@ aside.sidebar
             i.fa-solid.fa-user-plus
             |  Register New Member
           .mb-2
-            input.form-control(type='text' placeholder='Full Name (as per National ID)')
+            input.form-control(type='text' placeholder='Full Name (as per National ID)' name='newmember')
           .mb-2
-            input.form-control(type='text' placeholder='NIN Number')
+            input.form-control(type='text' placeholder='NIN Number' name='nin')
           .mb-2
-            input.form-control(type='tel' placeholder='Phone Number')
+            input.form-control(type='tel' placeholder='Phone Number' name='phonenumber')
           .mb-3
-            input.form-control(type='text' placeholder='Address / Location')
+            input.form-control(type='text' placeholder='Address / Location' name='address')
           button.btn-primary.w-100
             i.fa-solid.fa-check-circle
             |  Register Member
@@ -124,7 +124,7 @@ aside.sidebar
               option
                 | Select Member &mdash; Nakato Sarah (Balance: 230,000 UGX)
           .mb-3
-            input.form-control(type='number' placeholder='Deposit Amount (UGX)')
+            input.form-control(type='number' placeholder='Deposit Amount (UGX)' name='amount')
           button.btn-primary.w-100
             i.fa-solid.fa-receipt
             |  Record Deposit &amp; Print
@@ -186,7 +186,7 @@ aside.sidebar
                   option Iron Bar 12mm - 18,500 UGX
                   option Iron Sheet (Color) - 42,000 UGX
               .col-md-4
-                input.form-control(type='number' placeholder='Quantity' value='1')
+                input.form-control(type='number' placeholder='Quantity' value='1' name='quantity')
               .col-md-2
                 button.btn-primary.w-100 Pick
         .section-card

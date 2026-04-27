@@ -126,13 +126,13 @@ aside.sidebar
           .row.g-3
             .col-md-6
               label.form-label Full Name
-              input.form-control(type='text' required='')
+              input.form-control(type='text' required='' name='fullname')
             .col-md-6
               label.form-label Email
-              input.form-control(type='email' required='')
+              input.form-control(type='email' required='' name='email')
             .col-md-6
               label.form-label Password
-              input.form-control(type='password' required='')
+              input.form-control(type='password' required='' name='password')
             .col-md-6
               label.form-label Role
               select.form-select
@@ -143,16 +143,16 @@ aside.sidebar
               label.form-label Permissions
               .d-flex.gap-4
                 label
-                  input(type='checkbox')
+                  input(type='checkbox' name='permissions')
                   |  Stock Management
                 label
-                  input(type='checkbox')
+                  input(type='checkbox' name='stock')
                   |  Sales Entry
                 label
-                  input(type='checkbox')
+                  input(type='checkbox' name='sales')
                   |  Credit Management
                 label
-                  input(type='checkbox')
+                  input(type='checkbox' name='credit')
                   |  Reports
           .d-flex.gap-3.mt-4
             button.btn-primary(type='submit')
@@ -165,7 +165,7 @@ aside.sidebar
         h2
           i.fa-solid.fa-list
           |  System Users
-        input.form-control(type='text' placeholder='Search users...' style='width: 250px')
+        input.form-control(type='text' placeholder='Search users...' style='width: 250px' name='systemusers')
       .table-responsive
         table.data-table
           thead

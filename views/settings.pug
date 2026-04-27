@@ -125,19 +125,19 @@ aside.sidebar
       .row.g-3
         .col-md-6
           label.form-label Company Name
-          input.form-control(type='text' value='NYONDO General Hardware LTD')
+          input.form-control(type='text' value='NYONDO General Hardware LTD' name='companyname')
         .col-md-6
           label.form-label Phone Number
-          input.form-control(type='tel' value='+256 700 123456')
+          input.form-control(type='tel' value='+256 700 123456' name='phonenumber')
         .col-md-6
           label.form-label Email Address
-          input.form-control(type='email' value='info@nyondo.com')
+          input.form-control(type='email' value='info@nyondo.com' name='email')
         .col-md-6
           label.form-label Physical Address
-          input.form-control(type='text' value='Nansana, Kampala')
+          input.form-control(type='text' value='Nansana, Kampala' name='address')
         .col-md-6
           label.form-label Tax Identification Number (TIN)
-          input.form-control(type='text' value='1002345678')
+          input.form-control(type='text' value='1002345678' name='tin')
     // Financial Defaults
     .settings-section
       h3
@@ -146,7 +146,7 @@ aside.sidebar
       .settings-group
         div
           label.form-label Tax Rate (%)
-          input.form-control(type='number' value='18' step='0.5')
+          input.form-control(type='number' value='18' step='0.5' name='taxrate')
         div
           label.form-label Currency
           select.form-select
@@ -154,7 +154,7 @@ aside.sidebar
             option USD - US Dollar
         div
           label.form-label Low Stock Threshold
-          input.form-control(type='number' value='15')
+          input.form-control(type='number' value='15' name='lowstock')
           small.text-muted Alert when stock falls below this quantity
         div
           label.form-label Default Payment Terms
@@ -170,16 +170,16 @@ aside.sidebar
       .settings-group
         div
           label.form-label Free Delivery Threshold (UGX)
-          input.form-control(type='number' value='500000')
+          input.form-control(type='number' value='500000' name='threshold')
         div
           label.form-label Base Delivery Fee (UGX)
-          input.form-control(type='number' value='30000')
+          input.form-control(type='number' value='30000' name='deliveryfee')
         div
           label.form-label Extra Fee per km (UGX)
-          input.form-control(type='number' value='1000')
+          input.form-control(type='number' value='1000' name='feeperkm')
         div
           label.form-label Maximum Free Distance (km)
-          input.form-control(type='number' value='10')
+          input.form-control(type='number' value='10' name='freedistance')
     // Security Settings
     .settings-section
       h3
@@ -187,14 +187,14 @@ aside.sidebar
         |  Security
       .toggle-switch.mb-3
         span.toggle-label Two-Factor Authentication (2FA)
-        input.toggle-input(type='checkbox' checked='')
+        input.toggle-input(type='checkbox' checked='' name='authentication')
       .row.g-3
         .col-md-6
           label.form-label Session Timeout (minutes)
-          input.form-control(type='number' value='30')
+          input.form-control(type='number' value='30' name='timeout')
         .col-md-6
           label.form-label Minimum Password Length
-          input.form-control(type='number' value='8')
+          input.form-control(type='number' value='8' name='passwordlength')
     // Backup & Data
     .settings-section
       h3

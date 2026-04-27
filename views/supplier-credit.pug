@@ -149,19 +149,19 @@ aside.sidebar
                 option Roofing Masters Ltd
             .col-md-6
               label.form-label Invoice Number
-              input.form-control(type='text' placeholder='e.g., INV-2026-XXX' required='')
+              input.form-control(type='text' placeholder='e.g., INV-2026-XXX' required='' name='invoicenumber')
             .col-md-4
               label.form-label Purchase Date
-              input.form-control(type='date' value='2026-04-20' required='')
+              input.form-control(type='date' value='2026-04-20' required='' name='purchasedate')
             .col-md-4
               label.form-label Due Date
-              input.form-control(type='date' required='')
+              input.form-control(type='date' required='' name='duedate')
             .col-md-4
               label.form-label Total Amount (UGX)
-              input.form-control(type='number' placeholder='0' min='0' step='1000' required='')
+              input.form-control(type='number' placeholder='0' min='0' step='1000' required='' name='total')
             .col-12
               label.form-label Description / Items
-              textarea.form-control(rows='2' placeholder='e.g., 100 bags Cement, 50 Iron Bars...')
+              textarea.form-control(rows='2' placeholder='e.g., 100 bags Cement, 50 Iron Bars...' name='description')
             .col-md-6
               label.form-label Payment Terms
               select.form-select
@@ -171,7 +171,7 @@ aside.sidebar
                 option Due on receipt
             .col-md-6
               label.form-label Initial Payment (Optional)
-              input.form-control(type='number' placeholder='0' min='0' step='1000')
+              input.form-control(type='number' placeholder='0' min='0' step='1000' name='initialpayment')
           .d-flex.gap-3.mt-4
             button.btn-primary(type='submit')
               i.fa-solid.fa-save
@@ -187,7 +187,7 @@ aside.sidebar
           | Outstanding
           |               Invoices
         div
-          input.form-control.form-control-sm(type='text' placeholder='Search invoices...' style='width: 200px')
+          input.form-control.form-control-sm(type='text' placeholder='Search invoices...' style='width: 200px' name='outstandinginvoices')
       .table-responsive
         table.data-table
           thead

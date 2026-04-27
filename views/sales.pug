@@ -1,240 +1,241 @@
 doctype html
-head
-  meta(charset='UTF-8')
-  meta(name='viewport' content='width=device-width, initial-scale=1.0')
-  title NYONDO Hardware &mdash; Sales
-  link(href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css' rel='stylesheet')
-  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet')
-  link(href='https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap' rel='stylesheet')
-  link(rel='stylesheet' href='/css/main.css')
-  link(rel='stylesheet' href='/css/sales.css')
-input#nav-toggle(type='checkbox')
-label.sidebar-overlay(for='nav-toggle')
-aside.sidebar
-  .sidebar-brand
-    .brand-logo
-      i.fa-solid.fa-hammer
-    span.brand-name NYONDO
-  nav.sidebar-nav
-    .nav-sec-label Main Menu
-    a.nav-link-item(href='/dashboard')
-      span.nicon
-        i.fa-solid.fa-grid-2
-      |           Dashboard
-    a.nav-link-item.active(href='/sales')
-      span.nicon
-        i.fa-solid.fa-cash-register
-      |           Sales
-      span.nbadge 12
-    a.nav-link-item(href='/inventory')
-      span.nicon
-        i.fa-solid.fa-boxes-stacked
-      |           Inventory
-    a.nav-link-item(href='/transport')
-      span.nicon
-        i.fa-solid.fa-truck
-      |           Transport
-    .nav-sec-label Finance
-    a.nav-link-item(href='/supplier-credit')
-      span.nicon
-        i.fa-solid.fa-credit-card
-      |           Supplier Credit
-    a.nav-link-item(href='/deposit-scheme')
-      span.nicon
-        i.fa-solid.fa-piggy-bank
-      |           Deposit Scheme
-    a.nav-link-item(href='/reports')
-      span.nicon
-        i.fa-solid.fa-chart-bar
-      |           Reports
-  .sidebar-footer
-    .user-chip
-      .user-av AD
-      div
-        .user-name ADMIN
-        .user-role Administrator
-.main-wrap
-  header.topbar
-    // Notification Dropdown
-    #notificationDropdown.notification-dropdown
-      .notification-header
-        h3
-          i.fa-regular.fa-bell
-          |  Notifications
-        button.mark-read(onclick='markAllRead()')
-          | Mark all read
-      .notification-section
-        .section-title
-          i.fa-solid.fa-triangle-exclamation(style='color: #ef4444')
-          |               Low Stock Alerts
-        #lowStockNotifications.notification-list
-          // Dynamically populated by JS
-      .notification-section
-        .section-title
-          i.fa-solid.fa-truck-fast(style='color: var(--accent)')
-          |               Goods in Transit
-        #transitNotifications.notification-list
-          // Dynamically populated by JS
-      .notification-footer
-        a(href='/inventory') View all inventory &rarr;
-    label.hamburger(for='nav-toggle')
-      i.fa-solid.fa-bars
-    div
-      .store-name-t
-        | NYONDO 
-        span Hardware
-      .store-loc
-        i.fa-solid.fa-location-dot
-        |  Nansana Branch
-    .topbar-right
-      a.tb-btn(href='#')
-        i.fa-solid.fa-magnifying-glass
-      a.tb-btn(href='#')
-        i.fa-solid.fa-bell
-      a.profile-pill(href='#')
-        .pill-av AD
-        span.pill-name ADMIN
-  main.page-content
-    .page-heading.fade-up
-      div
-        h1 Sales Counter
-        p Record new sales and view today&apos;s transactions
-      .date-chip
-        i.fa-regular.fa-calendar
-        |  Friday, 10 April 2026
-    .row.g-4
-      .col-lg-5
-        .form-card
-          h4.mb-3
-            i.fa-solid.fa-cart-plus.me-2(style='color: var(--accent)')
-            |                 New Sale Entry
-          .mb-3
-            label.form-label Select Product
-            select.form-select
-              option Cement (CEM II N) - 28,000 UGX
-              option Cement (CEM III N) - 30,000 UGX
-              option Iron Bar 12mm - 18,500 UGX
-              option Iron Sheet (Color) - 42,000 UGX
-              option Wheelbarrow - 80,000 UGX
-              option Wire Mesh - 48,000 UGX
-          .mb-3
-            label.form-label Quantity
-            input.form-control(type='number' value='1' min='1')
-          .mb-3
-            label.form-label Customer Name
-            input.form-control(type='text' placeholder='Walk-in Customer')
-          .mb-3
-            label.form-label Payment Method
-            select.form-select
-              option Cash
-              option Mobile Money
-              option Credit
-              option Deposit Scheme
-          .mb-3.form-check
-            input#deliveryCheck.form-check-input(type='checkbox')
-            label.form-check-label Apply delivery (within 10km, free if &ge;500k UGX)
-          button.btn.btn-primary.w-100
-            i.fa-solid.fa-check-circle
-            |  Record Sale
-      .col-lg-7
-        .section-card
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title NYONDO Hardware — Sales
+    link(href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet")
+    link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet")
+    link(href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Syne:wght@400..800&family=DM+Sans:wght@300..600&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="/css/main.css")
+    link(rel="stylesheet" href="/css/sales.css")
+
+  body
+    input#nav-toggle(type="checkbox")
+    label.sidebar-overlay(for="nav-toggle")
+
+    //- SIDEBAR
+    aside.sidebar
+      .sidebar-brand
+        .brand-logo: i.fa-solid.fa-hammer
+        span.brand-name NYONDO
+      nav.sidebar-nav
+        .nav-sec-label Main Menu
+        a.nav-link-item(href="/dashboard")
+          span.nicon: i.fa-solid.fa-grid-2
+          | Dashboard
+        a.nav-link-item.active(href="/sales")
+          span.nicon: i.fa-solid.fa-cash-register
+          | Sales
+          span.nbadge 12
+        a.nav-link-item(href="/inventory")
+          span.nicon: i.fa-solid.fa-boxes-stacked
+          | Inventory
+        a.nav-link-item(href="/transport")
+          span.nicon: i.fa-solid.fa-truck
+          | Transport
+        .nav-sec-label Finance
+        a.nav-link-item(href="/supplier-credit")
+          span.nicon: i.fa-solid.fa-credit-card
+          | Supplier Credit
+        a.nav-link-item(href="/deposit-scheme")
+          span.nicon: i.fa-solid.fa-piggy-bank
+          | Deposit Scheme
+        a.nav-link-item(href="/reports")
+          span.nicon: i.fa-solid.fa-chart-bar
+          | Reports
+      .sidebar-footer
+        .user-chip
+          .user-av AD
+          div
+            .user-name ADMIN
+            .user-role Administrator
+
+    //- MAIN WRAPPER
+    .main-wrap
+      header.topbar
+        //- Notification Dropdown
+        #notificationDropdown.notification-dropdown
+          .notification-header
+            h3: i.fa-regular.fa-bell
+            | Notifications
+            button.mark-read(onclick="markAllRead()") Mark all read
+          .notification-section
+            .section-title
+              i.fa-solid.fa-triangle-exclamation(style="color:#ef4444")
+              | Low Stock Alerts
+            #lowStockNotifications.notification-list
+          .notification-section
+            .section-title
+              i.fa-solid.fa-truck-fast(style="color:var(--accent)")
+              | Goods in Transit
+            #transitNotifications.notification-list
+          .notification-footer
+            a(href="/inventory") View all inventory →
+
+        label.hamburger(for="nav-toggle"): i.fa-solid.fa-bars
+        div
+          .store-name-t NYONDO
+            span Hardware
+          .store-loc
+            i.fa-solid.fa-location-dot
+            |  Nansana Branch
+        .topbar-right
+          a.tb-btn(href="#") i.fa-solid.fa-magnifying-glass
+          a.tb-btn(href="#") i.fa-solid.fa-bell
+          a.profile-pill(href="#")
+            .pill-av AD
+            span.pill-name ADMIN
+
+      main.page-content
+        .page-heading.fade-up
+          div
+            h1 Sales Counter
+            p Record new sales and view today's transactions
+          .date-chip
+            i.fa-regular.fa-calendar
+            |  Friday, 10 April 2026
+
+        .row.g-4
+          .col-lg-5
+            .form-card
+              h4.mb-3
+                i.fa-solid.fa-cart-plus.me-2(style="color: var(--accent)")
+                | New Sale Entry
+
+              form(method="POST" action="/sales/new")
+                .mb-3
+                  label.form-label Select Product
+                  select.form-select(name="product" required)
+                    option(value="") -- Choose product --
+                    //- Replace values with actual MongoDB ObjectIds from your products collection
+                    option(value="63f1a2b3c4d5e6f7a8b9c0d1") Cement (CEM II N) - 28,000 UGX
+                    option(value="63f1a2b3c4d5e6f7a8b9c0d2") Cement (CEM III N) - 30,000 UGX
+                    option(value="63f1a2b3c4d5e6f7a8b9c0d3") Iron Bar 12mm - 18,500 UGX
+                    option(value="63f1a2b3c4d5e6f7a8b9c0d4") Iron Sheet (Color) - 42,000 UGX
+                    option(value="63f1a2b3c4d5e6f7a8b9c0d5") Wheelbarrow - 80,000 UGX
+                    option(value="63f1a2b3c4d5e6f7a8b9c0d6") Wire Mesh - 48,000 UGX
+
+                .mb-3
+                  label.form-label Quantity
+                  input.form-control(type="number" name="quantity" value="1" min="1" required)
+
+                .mb-3
+                  label.form-label Customer Name
+                  input.form-control(type="text" name="customerName" placeholder="Walk-in Customer" minlength="2")
+
+                .mb-3
+                  label.form-label Payment Method
+                  select.form-select(name="paymentMethod" required)
+                    option(value="Cash") Cash
+                    option(value="Mobile Money") Mobile Money
+                    option(value="Credit") Credit
+                    option(value="Deposit Scheme") Deposit Scheme
+
+                .mb-3.form-check
+                  input#deliveryCheck.form-check-input(type="checkbox" name="deliveryRequired" value="true")
+                  label.form-check-label Apply delivery (within 10km, free if ≥500k UGX)
+
+                button.btn.btn-primary.w-100(type="submit")
+                  i.fa-solid.fa-check-circle
+                  |  Record Sale
+
+          .col-lg-7
+            .section-card
+              .section-head
+                h2
+                  i.fa-solid.fa-receipt.me-2(style="color: var(--accent)")
+                  | Today's Sales
+                a.btn-outline(href="#" style="padding: 6px 14px")
+                  i.fa-solid.fa-print
+                  |  Print Report
+              .table-responsive
+                table.data-table
+                  thead
+                    tr
+                      th Time
+                      th Product
+                      th Qty
+                      th Total
+                      th Payment
+                      th Status
+                  tbody
+                    tr
+                      td 09:14 AM
+                      td
+                        .prod-cell
+                          .prod-icon(style="background: rgba(59, 130, 246, 0.12)")
+                            i.fa-solid.fa-cube
+                          | Cement (CEM II N)
+                      td 5
+                      td.amount 140,000
+                      td Cash
+                      td: span.status-pill.sp-paid Paid
+                    tr
+                      td 08:52 AM
+                      td
+                        .prod-cell
+                          .prod-icon(style="background: rgba(14, 165, 233, 0.12)")
+                            i.fa-solid.fa-chart-line
+                          | Iron Bar 12mm
+                      td 20
+                      td.amount 370,000
+                      td Mobile Money
+                      td: span.status-pill.sp-paid Paid
+                    tr
+                      td 08:31 AM
+                      td
+                        .prod-cell
+                          .prod-icon(style="background: rgba(239, 68, 68, 0.12)")
+                            i.fa-solid.fa-sheet-plastic
+                          | Iron Sheet
+                      td 10
+                      td.amount 420,000
+                      td Credit
+                      td: span.status-pill.sp-pending Pending
+                    tr
+                      td 08:07 AM
+                      td
+                        .prod-cell
+                          .prod-icon(style="background: rgba(16, 185, 129, 0.12)")
+                            i.fa-solid.fa-truck
+                          | Wheelbarrow
+                      td 2
+                      td.amount 160,000
+                      td Deposit Scheme
+                      td: span.status-pill.sp-scheme Scheme
+
+        .section-card.mt-4
           .section-head
-            h2
-              i.fa-solid.fa-receipt.me-2(style='color: var(--accent)')
-              |                   Today&apos;s Sales
-            a.btn-outline(href='#' style='padding: 6px 14px')
-              i.fa-solid.fa-print
-              |  Print Report
+            h2: i.fa-solid.fa-clock-rotate-left
+            |  Recent Transactions
           .table-responsive
             table.data-table
               thead
                 tr
-                  th Time
-                  th Product
-                  th Qty
+                  th Receipt #
+                  th Customer
+                  th Items
                   th Total
-                  th Payment
-                  th Status
+                  th Date
               tbody
                 tr
-                  td 09:14 AM
-                  td
-                    .prod-cell
-                      .prod-icon(style='background: rgba(59, 130, 246, 0.12)')
-                        i.fa-solid.fa-cube
-                      |                           Cement (CEM II N)
-                  td 5
-                  td.amount 140,000
-                  td Cash
-                  td
-                    span.status-pill.sp-paid Paid
+                  td #INV-0342
+                  td David Ssentongo
+                  td Drill Machine, Cables
+                  td.amount 480,000
+                  td 10 Apr 2026
                 tr
-                  td 08:52 AM
-                  td
-                    .prod-cell
-                      .prod-icon(style='background: rgba(14, 165, 233, 0.12)')
-                        i.fa-solid.fa-chart-line
-                      |                           Iron Bar 12mm
-                  td 20
-                  td.amount 370,000
-                  td Mobile Money
-                  td
-                    span.status-pill.sp-paid Paid
+                  td #INV-0341
+                  td Grace Namukasa
+                  td PVC Pipes (Bundle)
+                  td.amount 125,000
+                  td 10 Apr 2026
                 tr
-                  td 08:31 AM
-                  td
-                    .prod-cell
-                      .prod-icon(style='background: rgba(239, 68, 68, 0.12)')
-                        i.fa-solid.fa-sheet-plastic
-                      |                           Iron Sheet
-                  td 10
-                  td.amount 420,000
-                  td Credit
-                  td
-                    span.status-pill.sp-pending Pending
-                tr
-                  td 08:07 AM
-                  td
-                    .prod-cell
-                      .prod-icon(style='background: rgba(16, 185, 129, 0.12)')
-                        i.fa-solid.fa-truck
-                      |                           Wheelbarrow
-                  td 2
-                  td.amount 160,000
-                  td Deposit Scheme
-                  td
-                    span.status-pill.sp-scheme Scheme
-    .section-card.mt-4
-      .section-head
-        h2
-          i.fa-solid.fa-clock-rotate-left
-          |  Recent Transactions
-      .table-responsive
-        table.data-table
-          thead
-            tr
-              th Receipt #
-              th Customer
-              th Items
-              th Total
-              th Date
-          tbody
-            tr
-              td #INV-0342
-              td David Ssentongo
-              td Drill Machine, Cables
-              td.amount 480,000
-              td 10 Apr 2026
-            tr
-              td #INV-0341
-              td Grace Namukasa
-              td PVC Pipes (Bundle)
-              td.amount 125,000
-              td 10 Apr 2026
-            tr
-              td #INV-0340
-              td Robert Kizito
-              td Wire Cable 2.5mm
-              td.amount 210,000
-              td 10 Apr 2026
-script(src='/js/notifications.js' defer='')
+                  td #INV-0340
+                  td Robert Kizito
+                  td Wire Cable 2.5mm
+                  td.amount 210,000
+                  td 10 Apr 2026
+
+    script(src="/js/notifications.js" defer)

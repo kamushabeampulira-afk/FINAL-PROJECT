@@ -121,19 +121,19 @@ aside.sidebar
           .row.g-3
             .col-md-6
               label.form-label Full Name
-              input.form-control(type='text' placeholder='e.g., David Ssentongo' required='')
+              input.form-control(type='text' placeholder='e.g., David Ssentongo' required='' name='name')
             .col-md-6
               label.form-label Phone Number
-              input.form-control(type='tel' placeholder='0772123456' pattern='^(07|\+2567)\d{8}$' required='')
+              input.form-control(type='tel' placeholder='0772123456' pattern='^(07|\+2567)\d{8}$' required='' name='phonenumber')
             .col-md-6
               label.form-label NIN (Optional)
-              input.form-control(type='text' placeholder='CM123456789AB')
+              input.form-control(type='text' placeholder='CM123456789AB' name='nin')
             .col-md-6
               label.form-label Email (Optional)
-              input.form-control(type='email' placeholder='customer@example.com')
+              input.form-control(type='email' placeholder='customer@example.com' name='email')
             .col-12
               label.form-label Address
-              textarea.form-control(rows='2' placeholder='Physical address...')
+              textarea.form-control(rows='2' placeholder='Physical address...' name='address')
             .col-md-6
               label.form-label Customer Type
               select.form-select
@@ -172,7 +172,7 @@ aside.sidebar
         h2
           i.fa-solid.fa-list
           |  Customer List
-        input.form-control.search-box(type='text' placeholder='Search customers...')
+        input.form-control.search-box(type='text' placeholder='Search customers...' name='customer')
       .table-responsive
         table.data-table
           thead

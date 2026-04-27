@@ -120,10 +120,10 @@ aside.sidebar
           .row.g-3
             .col-md-6
               label.form-label Product Name
-              input.form-control(type='text' placeholder='e.g., Cement (CEM II N)' required='')
+              input.form-control(type='text' placeholder='e.g., Cement (CEM II N)' required='' name='product')
             .col-md-6
               label.form-label Category
-              select.form-select(required='')
+              select.form-select(required='' name='category')
                 option(value='') Select Category
                 option Cement
                 option Steel / Iron Bars
@@ -136,19 +136,19 @@ aside.sidebar
               input.form-control(type='number' placeholder='0' min='0' step='500' required='')
             .col-md-4
               label.form-label Initial Stock Quantity
-              input.form-control(type='number' placeholder='0' min='0' required='')
+              input.form-control(type='number' placeholder='0' min='0' required='' name='stockquantity')
             .col-md-4
               label.form-label Reorder Level
-              input.form-control(type='number' placeholder='Minimum stock alert' min='0')
+              input.form-control(type='number' placeholder='Minimum stock alert' min='0' name='reorder')
             .col-md-6
               label.form-label SKU (Optional)
-              input.form-control(type='text' placeholder='Auto-generated if blank')
+              input.form-control(type='text' placeholder='Auto-generated if blank' name='sku')
             .col-md-6
               label.form-label Supplier (Optional)
-              input.form-control(type='text' placeholder='Main supplier')
+              input.form-control(type='text' placeholder='Main supplier' name='supplier')
             .col-12
               label.form-label Description / Notes
-              textarea.form-control(rows='2' placeholder='Additional details...')
+              textarea.form-control(rows='2' placeholder='Additional details...' name='notes')
           .d-flex.gap-3.mt-4
             button.btn-primary(type='submit')
               i.fa-solid.fa-save

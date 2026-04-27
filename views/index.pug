@@ -114,12 +114,12 @@ section.py-4
               h6.mt-2 Two-Factor Authentication
               p.text-muted.small Enter the 6-digit code sent to your email
             #verificationGroup.verification-group
-              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 0)')
-              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 1)')
-              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 2)')
-              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 3)')
-              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 4)')
-              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 5)')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 0)' name='key')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 1)' name='key')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 2)' name='key')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 3)' name='key')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 4)' name='key')
+              input.verification-input(type='text' maxlength='1' onkeyup='moveToNext(this, 5)' name='key')
             #verificationError.alert.alert-danger.alert-custom.d-none
             button.btn.btn-primary.w-100.py-3.fw-bold.mb-2(onclick='verify2FA()' style='border-radius: 40px;')
               i.fa-solid.fa-check-circle

@@ -121,16 +121,16 @@ aside.sidebar
           .row.g-3
             .col-md-6
               label.form-label Company Name
-              input.form-control(type='text' placeholder='e.g., Tororo Cement' required='')
+              input.form-control(type='text' placeholder='e.g., Tororo Cement' required='' name='companyname')
             .col-md-6
               label.form-label Contact Person
-              input.form-control(type='text' placeholder='Full name')
+              input.form-control(type='text' placeholder='Full name' name='contactperson')
             .col-md-6
               label.form-label Phone Number
-              input.form-control(type='tel' placeholder='07...' required='')
+              input.form-control(type='tel' placeholder='07...' required='' name='phonenumber')
             .col-md-6
               label.form-label Email
-              input.form-control(type='email' placeholder='supplier@example.com')
+              input.form-control(type='email' placeholder='supplier@example.com' name='email')
             .col-12
               label.form-label Address
               textarea.form-control(rows='2')
@@ -142,7 +142,7 @@ aside.sidebar
                 option Cash on Delivery
             .col-md-6
               label.form-label Credit Limit (UGX)
-              input.form-control(type='number' placeholder='0')
+              input.form-control(type='number' placeholder='0' name='creditlimit')
           .d-flex.gap-3.mt-4
             button.btn-primary(type='submit')
               i.fa-solid.fa-save
@@ -169,7 +169,7 @@ aside.sidebar
         h2
           i.fa-solid.fa-list
           |  Supplier List
-        input.form-control.search-box(type='text' placeholder='Search...')
+        input.form-control.search-box(type='text' placeholder='Search...' name='supplierlist')
       .table-responsive
         table.data-table
           thead

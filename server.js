@@ -1,30 +1,35 @@
 // 1. DEPENDENCIES
 const express = require("express");
+const expressSession = require("express-session");
 const path = require("path");
+const mongoose = require("mongoose");
+require("dotenv").config();
+const connectDB = require("./config/db");
 
 // 2. INSTANTIATIONS
-
 const app = express();
-const PORT = process.env.PORT || 3000;
+const port = process.env.PORT || 3000;
 
 // 3. CONFIGURATIONS
-// (No templating engine needed – we're serving static HTML)
+connectDB();
+//set templating engine to pug
+app.set("view engine", "pug");
+app.set("views", path.join(__dirname, "views"));
 
 // 4. MIDDLEWARE
-// Parse incoming form data (if you add POST forms later)
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Serve static assets (CSS, JS, images) from the "public" folder
+// Serve static assets
 app.use(express.static(path.join(__dirname, "public")));
 
-// Optional: Simple request logger
+//For time
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.url} – ${new Date().toLocaleTimeString()}`);
   next();
 });
 
-// 5. ROUTES – HTML PAGES
+// 5. ROUTES – HTML PAGES(currently)
 
 // 1. INDEX/ Landing
 app.get("/", (req, res) => {
@@ -40,6 +45,10 @@ app.get("/dashboard", (req, res) => {
 app.get("/sales", (req, res) => {
   res.sendFile(path.join(__dirname, "HTML", "sales.html"));
 });
+app.post('/sales', (req, res) => {
+  res.sendFile(path.join(__dirname, "HTML", "sales.html"))
+})
+
 
 // 4. Inventory
 app.get("/inventory", (req, res) => {
@@ -101,17 +110,10 @@ app.get("/invoice", (req, res) => {
   res.sendFile(path.join(__dirname, "HTML", "invoice.html"));
 });
 
-// 16. Invoice (with ID parameter – e.g., /invoice/123)
-app.get("/invoice/:id", (req, res) => {
-  // You can access req.params.id later to load specific invoice data
-  res.sendFile(path.join(__dirname, "HTML", "invoice.html"));
-});
-// 6. API ROUTES (Example – add your own later)
-
-// Example POST endpoint for login (you'll expand this)
+// Example POST endpoint for login
 app.post("/api/login", (req, res) => {
   const { email, password } = req.body;
-  // Demo validation – replace with real auth later
+  // Demo validation
   if (email === "admin@nyondo.com" && password === "123") {
     res.json({ success: true, redirect: "/dashboard" });
   } else {
@@ -119,9 +121,8 @@ app.post("/api/login", (req, res) => {
   }
 });
 
-// Example GET endpoint for low stock alerts (for the bell icon)
+//for the bell icon
 app.get("/api/notifications/low-stock", (req, res) => {
-  // Replace with database query later
   res.json([
     { name: "Cement (CEM III N)", quantity: 12, unit: "bags" },
     { name: "Iron Bar 16mm", quantity: 8, unit: "pieces" },
@@ -144,22 +145,11 @@ app.get("/api/notifications/transit", (req, res) => {
 });
 
 // 7. 404 HANDLER – Catch all unmatched routes
-
+//This code should be the second last chunk of code
 app.use((req, res) => {
-  res
-    .status(404)
-    .send(
-      '<h1>404 - Page Not Found</h1><p><a href="/dashboard">Go to Dashboard</a></p>',
-    );
+  res.status(404).send("Oops! Route not found.");
 });
-// Or send a simple message:
-// res.status(404).send('<h1>404 – Page Not Found</h1>');
-// });
 
-// 8. BOOTSTRAP SERVER
-
-app.listen(PORT, () => {
-  console.log(`🚀 Server is running at http://localhost:${PORT}`);
-  console.log(`📁 Static files served from: ${path.join(__dirname, "public")}`);
-  console.log(`📄 HTML pages served from: ${path.join(__dirname, "HTML")}`);
-});
+//8 BOOTSTRAPPING SERVER
+//This should be the last line of code
+app.listen(port, () => console.log(`listening on port ${port}`)); // new
